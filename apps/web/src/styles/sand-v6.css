@@ -1,0 +1,402 @@
+/* TimeRing V8：时间可见，正文优先。
+   真实画布仍是连续状态，不靠遮罩伪造形变；这里只划分阅读区与时间区。 */
+.gp-app[data-gp-page='now'] .gp-hero-backdrop,
+.gp-app[data-gp-page='growth'] .gp-hero-backdrop {
+  left: 0;
+  right: 0;
+  opacity: .58;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.gp-app[data-gp-page='workspace'] .gp-hero-backdrop {
+  opacity: .5;
+}
+
+.gp-app[data-gp-page='knowledge'] .gp-hero-backdrop {
+  opacity: .12;
+}
+/* 空档案没有正文可遮挡，给第一片沉积保留颗粒对比；有资料后回到 .12。 */
+.gp-app[data-gp-page='knowledge']:has(.gp-v6-knowledge-empty) .gp-hero-backdrop {
+  opacity: .52;
+}
+
+.gp-app[data-gp-page='workbench'] .gp-hero-backdrop,
+.gp-app[data-gp-page='synthesis'] .gp-hero-backdrop {
+  opacity: .22;
+}
+
+.gp-app[data-gp-page='scenes'] .gp-hero-backdrop {
+  opacity: .2;
+}
+
+.gp-app[data-gp-page='evidence'] .gp-hero-backdrop,
+.gp-app[data-gp-page='skills'] .gp-hero-backdrop {
+  opacity: .16;
+}
+
+.gp-app[data-gp-page='profile'] .gp-hero-backdrop {
+  /* 「我的」不是空白设置页：保留一圈可辨认的个人边界，但让正文仍优先。 */
+  opacity: .38;
+  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 47%, #000 0%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 62% at 50% 47%, #000 0%, #000 58%, transparent 100%);
+}
+
+.gp-app[data-gp-page] .gp-hero-backdrop canvas {
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .gp-app[data-gp-page='now'] .gp-hero-backdrop {
+    left: 0;
+    right: 0;
+    opacity: .2;
+  }
+  /* 窄屏成长页没有时间场的空白侧栏：把环收进标题与日历之间，
+     不让它压在日期数字上；保留足够对比，仍能读出横向双环。 */
+  .gp-app[data-gp-page='growth'] .gp-hero-backdrop {
+    top: 92px;
+    bottom: auto;
+    left: 0;
+    height: 300px;
+    opacity: .46;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+  .gp-app[data-gp-page='workspace'] .gp-hero-backdrop { opacity: .24; }
+  .gp-app[data-gp-page='workbench'] .gp-hero-backdrop,
+  .gp-app[data-gp-page='synthesis'] .gp-hero-backdrop { opacity: .16; }
+  .gp-app[data-gp-page='knowledge'] .gp-hero-backdrop { opacity: .07; }
+  .gp-app[data-gp-page='knowledge']:has(.gp-v6-knowledge-empty) .gp-hero-backdrop { opacity: .32; }
+  .gp-app[data-gp-page='profile'] .gp-hero-backdrop {
+    opacity: .28;
+    height: 420px;
+    top: 76px;
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-app[data-gp-page='now'] .gp-hero-backdrop,
+  .gp-app[data-gp-page='growth'] .gp-hero-backdrop { opacity: .38; }
+  .gp-app[data-gp-page='knowledge'] .gp-hero-backdrop,
+  .gp-app[data-gp-page='workspace'] .gp-hero-backdrop { opacity: .14; }
+  .gp-app[data-gp-page='profile'] .gp-hero-backdrop { opacity: .18; }
+}
+
+/*
+ * V8.1 · 时间场底景
+ *
+ * 之前的页面只露出几粒光点，根因有两层：页面选择器写成了
+ * `html[data-gp-page]`（实际标记在 .gp-app 上），并且 .gp-bgfx 只有三个
+ * 光斑，没有“过去—此刻—将来”的大尺度结构。这里补的是全视口底景，
+ * 不是卡片装饰：每一页都有自己的时间结构，画布粒子在其上继续承担主叙事。
+ */
+.gp-app[data-gp-page] .gp-bgfx::before,
+.gp-app[data-gp-page] .gp-bgfx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gp-app[data-gp-page] .gp-bgfx::before {
+  opacity: .92;
+  background:
+    radial-gradient(ellipse 68% 58% at 59% 47%, color-mix(in srgb, var(--hourglass-sand) 9%, transparent), transparent 71%),
+    radial-gradient(ellipse 46% 34% at 23% 80%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 76%),
+    linear-gradient(145deg, color-mix(in srgb, var(--color-paper) 8%, transparent), transparent 52%, color-mix(in srgb, var(--hourglass-metal) 4%, transparent));
+}
+
+.gp-app[data-gp-page] .gp-bgfx::after {
+  opacity: .5;
+  background-image:
+    linear-gradient(116deg, transparent 0 31%, color-mix(in srgb, var(--hourglass-sand) 9%, transparent) 31.1% 31.18%, transparent 31.3% 100%),
+    radial-gradient(circle at 18% 63%, color-mix(in srgb, var(--hourglass-sand) 24%, transparent) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 71% 38%, color-mix(in srgb, var(--color-accent) 22%, transparent) 0 1px, transparent 1.8px);
+  background-size: 100% 100%, 74px 74px, 112px 112px;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+  animation: gp-time-field-drift 32s linear infinite;
+}
+
+/* 工作空间：一条从过去汇入此刻、再向未来散开的主轨迹。 */
+.gp-app[data-gp-page='workspace'] .gp-bgfx::before {
+  background:
+    radial-gradient(ellipse 42% 30% at 54% 55%, color-mix(in srgb, var(--hourglass-metal) 13%, transparent), transparent 73%),
+    linear-gradient(156deg, transparent 0 42%, color-mix(in srgb, var(--color-accent) 13%, transparent) 42.1% 42.22%, transparent 42.4% 100%),
+    linear-gradient(24deg, transparent 0 63%, color-mix(in srgb, var(--hourglass-sand) 10%, transparent) 63.1% 63.2%, transparent 63.4% 100%);
+}
+.gp-app[data-gp-page='workspace'] .gp-bgfx::after {
+  opacity: .65;
+  background-image:
+    radial-gradient(ellipse 58% 22% at 55% 61%, transparent 55%, color-mix(in srgb, var(--hourglass-sand) 16%, transparent) 55.3% 55.6%, transparent 56.1%),
+    radial-gradient(ellipse 70% 30% at 55% 61%, transparent 62%, color-mix(in srgb, var(--color-accent) 9%, transparent) 62.2% 62.45%, transparent 63%);
+  background-size: 100% 100%;
+}
+
+/* 临时工作台：细网格 + 单一上行路径，帮助用户理解“正在把一件事做实”。 */
+.gp-app[data-gp-page='workbench'] .gp-bgfx::before {
+  opacity: .78;
+  background:
+    linear-gradient(142deg, transparent 0 44%, color-mix(in srgb, var(--color-accent) 18%, transparent) 44.12% 44.24%, transparent 44.5% 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--hourglass-sand) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(0deg, color-mix(in srgb, var(--hourglass-sand) 4%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 54px 54px, 54px 54px;
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 82%, transparent);
+}
+.gp-app[data-gp-page='workbench'] .gp-bgfx::after {
+  opacity: .36;
+  background: radial-gradient(ellipse 54% 34% at 61% 50%, color-mix(in srgb, var(--hourglass-metal) 15%, transparent), transparent 72%);
+}
+
+/* 长期场景：多条不同时间尺度的轨道，越远越稀疏。 */
+.gp-app[data-gp-page='scenes'] .gp-bgfx::before {
+  opacity: .82;
+  background:
+    radial-gradient(ellipse 42% 32% at 61% 49%, transparent 47%, color-mix(in srgb, var(--hourglass-sand) 15%, transparent) 47.2% 47.5%, transparent 48.1%),
+    radial-gradient(ellipse 58% 42% at 61% 49%, transparent 58%, color-mix(in srgb, var(--color-accent) 11%, transparent) 58.2% 58.45%, transparent 59.1%),
+    radial-gradient(ellipse 78% 55% at 61% 49%, transparent 69%, color-mix(in srgb, var(--hourglass-metal) 8%, transparent) 69.2% 69.4%, transparent 70.2%);
+}
+.gp-app[data-gp-page='scenes'] .gp-bgfx::after {
+  opacity: .42;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--hourglass-sand) 24%, transparent) 0 1px, transparent 1.6px);
+  background-size: 31px 31px;
+  mask-image: radial-gradient(ellipse 60% 54% at 61% 49%, #000, transparent 77%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 54% at 61% 49%, #000, transparent 77%);
+}
+
+/* 跨场景汇总：多条历史流在中轴汇合，随后向右上分叉。 */
+.gp-app[data-gp-page='synthesis'] .gp-bgfx::before {
+  opacity: .82;
+  background:
+    linear-gradient(18deg, transparent 0 47%, color-mix(in srgb, var(--hourglass-sand) 12%, transparent) 47.1% 47.25%, transparent 47.5% 100%),
+    linear-gradient(-16deg, transparent 0 51%, color-mix(in srgb, var(--color-accent) 13%, transparent) 51.1% 51.25%, transparent 51.5% 100%),
+    linear-gradient(-32deg, transparent 0 56%, color-mix(in srgb, var(--hourglass-metal) 9%, transparent) 56.1% 56.22%, transparent 56.5% 100%);
+}
+.gp-app[data-gp-page='synthesis'] .gp-bgfx::after {
+  opacity: .52;
+  background: radial-gradient(ellipse 34% 22% at 52% 52%, color-mix(in srgb, var(--hourglass-sand) 14%, transparent), transparent 70%);
+}
+
+/* 知识：资料像时间层一样沉积，横线不模拟“代码网格”，只提示出处与层次。 */
+.gp-app[data-gp-page='knowledge'] .gp-bgfx::before {
+  opacity: .9;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 39px, color-mix(in srgb, var(--hourglass-sand) 7%, transparent) 40px, transparent 41px),
+    linear-gradient(90deg, transparent 0 18%, color-mix(in srgb, var(--color-accent) 10%, transparent) 18.1% 18.25%, transparent 18.5% 100%),
+    radial-gradient(ellipse 52% 35% at 65% 55%, color-mix(in srgb, var(--hourglass-metal) 10%, transparent), transparent 74%);
+}
+.gp-app[data-gp-page='knowledge'] .gp-bgfx::after {
+  opacity: .38;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--hourglass-sand) 25%, transparent) 0 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(110deg, transparent 12%, #000 38%, #000 78%, transparent 94%);
+  -webkit-mask-image: linear-gradient(110deg, transparent 12%, #000 38%, #000 78%, transparent 94%);
+}
+
+/* 证据与能力：索引节点/活字格，视觉上说明“可追溯、可调用”。 */
+.gp-app[data-gp-page='evidence'] .gp-bgfx::before,
+.gp-app[data-gp-page='skills'] .gp-bgfx::before {
+  opacity: .7;
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--hourglass-sand) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(0deg, color-mix(in srgb, var(--hourglass-sand) 5%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 68% 65% at 54% 52%, #000, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 65% at 54% 52%, #000, transparent 82%);
+}
+.gp-app[data-gp-page='evidence'] .gp-bgfx::after,
+.gp-app[data-gp-page='skills'] .gp-bgfx::after {
+  opacity: .48;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 30%, transparent) 0 1px, transparent 1.8px);
+  background-size: 42px 42px;
+}
+
+/* 我的：不是设置页，而是一个被时间包住的个人边界。 */
+.gp-app[data-gp-page='profile'] .gp-bgfx::before {
+  opacity: .88;
+  background:
+    radial-gradient(ellipse 34% 29% at 52% 44%, color-mix(in srgb, var(--hourglass-metal) 15%, transparent), transparent 72%),
+    radial-gradient(ellipse 48% 40% at 52% 44%, transparent 58%, color-mix(in srgb, var(--hourglass-sand) 15%, transparent) 58.2% 58.55%, transparent 59.3%),
+    radial-gradient(ellipse 66% 54% at 52% 44%, transparent 68%, color-mix(in srgb, var(--color-accent) 9%, transparent) 68.2% 68.4%, transparent 69.2%);
+}
+.gp-app[data-gp-page='profile'] .gp-bgfx::after {
+  opacity: .32;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--hourglass-sand) 20%, transparent) 0 1px, transparent 1.7px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 70% 62% at 52% 44%, #000, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 52% 44%, #000, transparent 78%);
+}
+
+@keyframes gp-time-field-drift {
+  from { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(12px, -8px, 0); }
+  to { transform: translate3d(-8px, 6px, 0); }
+}
+
+@media (max-width: 700px) {
+  .gp-app[data-gp-page] .gp-bgfx::before { opacity: .66; }
+  .gp-app[data-gp-page] .gp-bgfx::after { opacity: .28; }
+  .gp-app[data-gp-page='workbench'] .gp-bgfx::before { background-size: 42px 42px, 42px 42px; }
+  .gp-app[data-gp-page='knowledge'] .gp-bgfx::before { background-size: auto, auto, auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-app[data-gp-page] .gp-bgfx::after { animation: none; }
+}
+
+html[data-reduced-motion='true'] .gp-app[data-gp-page] .gp-bgfx::after { animation: none; }
+
+/* V8.2 内容优先模式：背景不是删掉，而是由宿主状态控制。当前默认关闭，
+   让工作空间/知识/场景/汇总/我的先靠内容与排版成立，后续只需把
+   data-time-field 切回 on 即可恢复同一套时间场。成长与此刻保留身份画布。 */
+.gp-app[data-time-field='off'] .gp-bgfx { opacity: 0; }
+.gp-app[data-time-field='off'][data-gp-page='workspace'] .gp-hero-backdrop,
+.gp-app[data-time-field='off'][data-gp-page='workbench'] .gp-hero-backdrop,
+.gp-app[data-time-field='off'][data-gp-page='scenes'] .gp-hero-backdrop,
+.gp-app[data-time-field='off'][data-gp-page='synthesis'] .gp-hero-backdrop,
+.gp-app[data-time-field='off'][data-gp-page='knowledge'] .gp-hero-backdrop,
+.gp-app[data-time-field='off'][data-gp-page='evidence'] .gp-hero-backdrop,
+.gp-app[data-time-field='off'][data-gp-page='skills'] .gp-hero-backdrop,
+.gp-app[data-time-field='off'][data-gp-page='profile'] .gp-hero-backdrop {
+  opacity: 0;
+}
+.gp-app[data-time-field='off'] .gp-v6-knowledge::before,
+.gp-app[data-time-field='off'] .gp-workbench-v6::before,
+.gp-app[data-time-field='off'] .gp-synthesis-v6::before {
+  display: none;
+}
+
+/* ── 工作面粒子云（此刻 / 成长 之外的九页）─────────────────────────
+   场函数与设计校样一致，只铺一层背景画布：绝对定位、不拦指针、
+   不改任何页面的版式与可点区域。深色页沿用同一场，颜色由画布自选。 */
+.gp-page-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.gp-app[data-gp-page='workspace'] .gp-page-field { opacity: .52; }
+.gp-app[data-gp-page='workbench'] .gp-page-field { opacity: .44; }
+.gp-app[data-gp-page='scenes'] .gp-page-field { opacity: .44; }
+.gp-app[data-gp-page='synthesis'] .gp-page-field { opacity: .42; }
+.gp-app[data-gp-page='knowledge'] .gp-page-field { opacity: .4; }
+.gp-app[data-gp-page='evidence'] .gp-page-field { opacity: .42; }
+.gp-app[data-gp-page='profile'] .gp-page-field { opacity: .38; }
+.gp-app[data-gp-page='skills'] .gp-page-field { opacity: .38; }
+.gp-app[data-gp-page='chat'] .gp-page-field { opacity: .26; }
+
+@media (max-width: 700px) {
+  .gp-page-field { opacity: .46; }
+  .gp-app[data-gp-page='knowledge'] .gp-page-field { opacity: .34; }
+  .gp-app[data-gp-page='chat'] .gp-page-field { opacity: .24; }
+}
+
+/* Continuous time cloud: one viewport-aligned stage, with the legacy line art disabled. */
+.gp-app[data-time-field='cloud'] .gp-bgfx,
+.gp-app[data-time-field='cloud'] .gp-v6-knowledge::before,
+.gp-app[data-time-field='cloud'] .gp-workbench-v6::before,
+.gp-app[data-time-field='cloud'] .gp-synthesis-v6::before {
+  display: none;
+}
+.gp-app[data-time-field='cloud'] .gp-cloud-host > .gp-hero-backdrop {
+  inset: 56px 0 0;
+  height: auto;
+  width: auto;
+  opacity: .76;
+  mask-image: none;
+  -webkit-mask-image: none;
+  pointer-events: none;
+}
+.gp-app[data-time-field='cloud'][data-gp-page='now'] .gp-cloud-host > .gp-hero-backdrop,
+.gp-app[data-time-field='cloud'][data-gp-page='growth'] .gp-cloud-host > .gp-hero-backdrop { opacity: .9; }
+.gp-app[data-time-field='cloud'][data-gp-page='chat'] .gp-cloud-host > .gp-hero-backdrop {
+  top: 0; opacity: .28;
+}
+.gp-app[data-time-field='cloud'][data-gp-page='profile'] .gp-cloud-host > .gp-hero-backdrop,
+.gp-app[data-time-field='cloud'][data-gp-page='skills'] .gp-cloud-host > .gp-hero-backdrop { opacity: .82; }
+/* 工作台/场景/汇总都是**读写的桌面**：时间场必须退到背后，不能盖在正文上。
+   这条比上面那组 .82 更低，且必须在它之后声明，否则影子会跟正文抢注意力。 */
+.gp-app[data-time-field='cloud'][data-gp-page='workbench'] .gp-cloud-host > .gp-hero-backdrop,
+.gp-app[data-time-field='cloud'][data-gp-page='scenes'] .gp-cloud-host > .gp-hero-backdrop,
+.gp-app[data-time-field='cloud'][data-gp-page='synthesis'] .gp-cloud-host > .gp-hero-backdrop { opacity: .2; }
+.gp-app[data-time-field='cloud'] .gp-content-scroll { pointer-events: auto; }
+.gp-app[data-time-field='cloud'] .gp-content-scroll main,
+.gp-app[data-time-field='cloud'] .gp-content-scroll main * { pointer-events: auto; }
+.gp-app[data-time-field='cloud'] .gp-cloud-host > .gp-hero-backdrop canvas { pointer-events: none; }
+.gp-app[data-time-field='cloud'] .gp-cloud-host:has(textarea:focus) > .gp-hero-backdrop,
+.gp-app[data-time-field='cloud'] .gp-cloud-host:has(input:focus) > .gp-hero-backdrop { opacity: .25; }
+.gp-app[data-time-field='cloud'] .gp-topbar { position: relative; z-index: 3; }
+@media(max-width:700px) {
+  .gp-app[data-time-field='cloud'] .gp-cloud-host > .gp-hero-backdrop { bottom: 64px; opacity: .60; }
+}
+
+/* Reading surfaces stay legible while the field continues outside them. */
+.gp-app[data-time-field='cloud'] .gp-growth-calendar-disclosure {
+  position: relative;
+  padding: 12px 16px;
+  border: 1px solid var(--color-divider);
+  border-radius: 6px;
+  background: var(--color-paper);
+}
+.gp-growth-calendar-disclosure summary { cursor:pointer; font-size: 14px; }
+.gp-growth-calendar-disclosure[open] summary { margin-bottom: 16px; }
+.gp-app[data-time-field='cloud'] .gp-growth-empty-copy {
+  padding: 12px 24px;
+  background: linear-gradient(180deg, transparent, var(--color-paper) 30%);
+}
+.gp-app[data-time-field='cloud'] .gp-now-focus h1 {
+  width: fit-content;
+  background: transparent;
+  max-inline-size: min(16em, 40vw);
+  font-size: clamp(30px, 3vw, 46px);
+  text-wrap: pretty;
+  text-shadow: 0 1px 8px var(--color-paper);
+}
+.gp-app[data-time-field='cloud'] .gp-growth-source-list {
+  background: var(--color-paper);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
+
+@media (max-width: 700px) {
+  .gp-app[data-time-field='cloud'] .gp-now-focus h1 { max-inline-size: 95%; font-size: 30px; }
+}
+
+/* The time field fills the workspace, including behind reading surfaces.
+   读写桌面（workbench/scenes/synthesis）在这里被排除：它们由下面的实底规则接管，
+   否则 0.8 的半透卡片会让时间场从正文后面透上来（V4 的实底要求）。 */
+.gp-app[data-time-field='cloud']:not([data-gp-page='now']):not([data-gp-page='growth']):not([data-gp-page='workbench']):not([data-gp-page='scenes']):not([data-gp-page='synthesis']) .gp-cloud-host {
+  --surface-card: color-mix(in srgb, var(--color-paper) 80%, transparent);
+}
+html.dark .gp-app[data-time-field='cloud']:not([data-gp-page='now']):not([data-gp-page='growth']):not([data-gp-page='workbench']):not([data-gp-page='scenes']):not([data-gp-page='synthesis']) .gp-cloud-host {
+  --surface-card: color-mix(in srgb, var(--palette-night-700) 74%, transparent);
+}
+/* 读写桌面（工作台/场景/汇总）不能靠「半透卡片 + 背景场」做气质：
+   时间场从正文后面透上来，字会发灰、长段落会累。这几页的卡片压到接近实底，
+   场只留在卡片外的留白里。展示型页面（profile/skills）不在这一组。 */
+.gp-app[data-time-field='cloud'][data-gp-page='workbench'] .gp-cloud-host,
+.gp-app[data-time-field='cloud'][data-gp-page='scenes'] .gp-cloud-host,
+.gp-app[data-time-field='cloud'][data-gp-page='synthesis'] .gp-cloud-host {
+  --surface-card: color-mix(in srgb, var(--color-paper) 96%, transparent);
+}
+html.dark .gp-app[data-time-field='cloud'][data-gp-page='workbench'] .gp-cloud-host,
+html.dark .gp-app[data-time-field='cloud'][data-gp-page='scenes'] .gp-cloud-host,
+html.dark .gp-app[data-time-field='cloud'][data-gp-page='synthesis'] .gp-cloud-host {
+  --surface-card: color-mix(in srgb, var(--palette-night-700) 92%, transparent);
+}
+.gp-app[data-time-field='cloud'][data-gp-page='synthesis'] .gp-synthesis-v6 > .gp-card,
+.gp-app[data-time-field='cloud'][data-gp-page='profile'] .gp-cloud-host main .gp-card {
+  background: var(--surface-card);
+}
+
+.gp-app[data-time-field="cloud"] .gp-v6-knowledge-column { background: var(--surface-card); }

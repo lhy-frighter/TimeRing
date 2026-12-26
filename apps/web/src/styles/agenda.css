@@ -1,0 +1,112 @@
+/* 安排表共用「此刻」的排期。标题和预览操作固定在滚动内容上方。 */
+#gp-syllabus-panel {
+  width: min(676px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  margin: auto;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+  border-radius: 20px;
+  background: var(--color-paper);
+  padding: 0;
+  box-shadow: 0 22px 84px rgb(12 11 10 / .19);
+}
+#gp-syllabus-panel::backdrop {
+  background: rgb(26 23 19 / .28);
+  backdrop-filter: blur(5px);
+}
+.gp-agenda {
+  --gutter: clamp(16px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  max-height: min(760px, calc(100dvh - 60px));
+  line-height: 1.55;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.gp-agenda :is(h2, h3, p, blockquote) { margin: 0; }
+.gp-agenda :is(h2,h3) { font-family: var(--font-family-display); font-weight: 500; }
+.gp-agenda h2 { font-size: 26px; }
+.gp-agenda h3 { font-size: 21px; }
+.gp-agenda-head, .gp-agenda-bar, .gp-agenda-row, .gp-plan-list-head {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.gp-agenda-head { padding: 20px var(--gutter) 14px; }
+.gp-agenda-head h2, .gp-agenda-bar strong { margin-right: auto; }
+.gp-agenda .gp-text-link, .gp-agenda .gp-btn-secondary { display: inline-flex; align-items: center; gap: 7px; }
+.gp-agenda :is(.gp-btn-primary,.gp-btn-secondary,.gp-btn-ghost) {
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  white-space: nowrap;
+  flex: none;
+}
+.gp-agenda .gp-agenda-close { width: 34px; min-width: 34px; padding: 0; font-size: 23px; }
+.gp-agenda-bar {
+  flex-wrap: wrap;
+  padding: 0 var(--gutter) 16px;
+  border-bottom: 1px solid var(--color-divider);
+}
+.gp-agenda-switch { display: inline-flex; gap: 3px; background: color-mix(in srgb,var(--color-ink) 6%,transparent); padding: 3px; border-radius: 12px; }
+.gp-agenda-switch button {
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.gp-agenda-switch span { margin-left: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.gp-agenda-switch button[aria-pressed=true] { background: var(--color-paper); border-color: var(--color-border); box-shadow: 0 1px 3px #0001; color: var(--color-ink); font-weight: 550; }
+.gp-agenda-switch button:hover { color: var(--color-ink); }
+.gp-agenda-note { padding: 12px var(--gutter); font-size: 13px; background: var(--color-accent-wash); max-height: 18dvh; overflow: auto; }
+.gp-agenda-note:empty { display: none; }
+.gp-agenda-note.is-error { color: var(--color-danger); }
+.gp-agenda-body { overflow-y: auto; padding: 18px var(--gutter) 24px; overscroll-behavior: contain; }
+.gp-agenda-intro {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 36px 16px;
+}
+.gp-agenda-intro > svg { color: var(--color-accent-strong); margin-bottom: 3px; }
+.gp-agenda-intro button { margin-block: 10px 2px; }
+.gp-agenda-intro p, .gp-agenda-example p, .gp-agenda-muted, .gp-agenda small, .gp-agenda-summary span,
+.gp-agenda details p { color: var(--color-text-muted); font-size: 13px; }
+.gp-agenda-drop { border: 1px dashed color-mix(in srgb, var(--color-ink) 26%, transparent); border-radius: 14px; background: radial-gradient(ellipse at 50% 10%, var(--color-accent-wash), transparent 75%); }
+.gp-agenda-drop.is-over { border-color: var(--color-accent); background: var(--color-accent-wash); }
+.gp-agenda-example { margin-top: 17px; padding-left: 14px; border-left: 2px solid var(--color-divider); }
+.gp-agenda-example strong { font-size: 13px; }
+.gp-agenda-row { padding: 16px 0; }
+.gp-agenda-row + .gp-agenda-row, .gp-agenda-sources { border-top: 1px solid var(--color-divider); }
+.gp-agenda-summary { min-width: 0; display: grid; gap: 5px; }
+.gp-agenda-summary strong { font-weight: 550; font-size: 15px; }
+.gp-agenda summary { width: fit-content; cursor: pointer; font-size: 13px; color: var(--color-text-muted); }
+.gp-agenda summary:hover, .gp-agenda details[open] > summary { color: var(--color-accent-strong); }
+.gp-agenda blockquote { padding: 8px 12px; margin: 8px 0; background: var(--surface-raised); border-radius: 8px; }
+.gp-agenda-sources, .gp-agenda-sources section, .gp-agenda-sources .gp-knowledge-point { padding-top: 12px; }
+.gp-plan-list-head { flex-wrap: wrap; margin-bottom: 8px; }
+.gp-plan-list-head .gp-plan-section-label { margin: 0; }
+.gp-plan-editor-card { max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; }
+.gp-app .gp-sidebar-profile { padding-block: 10px; }
+.gp-app .gp-sidebar-profile .gp-storage-compact { padding-left: 25px; }
+.gp-app .gp-plan-editor-card { border-radius: 18px; }
+.gp-app .gp-plan-editor-card :is(.gp-plan-editor-hint,.gp-plan-eyebrow,.gp-plan-label) { color: var(--color-text-muted); font-size: 13px; }
+.gp-app .gp-plan-editor-card :is(input,select) { font-size: 14px; }
+.gp-app .gp-plan-editor-title { font-size: 20px; overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  #gp-syllabus-panel { width: calc(100vw - 20px); border-radius: 16px; }
+  .gp-agenda { max-height: calc(100dvh - 28px); }
+  .gp-agenda-head { padding-block: 12px; }
+  .gp-agenda-bar, .gp-agenda-row { gap: 8px; }
+  .gp-agenda-switch button, .gp-agenda :is(.gp-btn-primary,.gp-btn-secondary,.gp-btn-ghost) { padding-inline: 9px; min-height: 40px; }
+  .gp-agenda-intro { padding: 22px 8px; }
+  .gp-agenda-row { align-items: flex-start; }
+}

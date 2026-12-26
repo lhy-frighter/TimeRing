@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "types": ["vite/client", "node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@growth-partner/kernel": ["../../packages/kernel/src"],
+      "@growth-partner/model-gateway": ["../../packages/model-gateway/src"],
+      "@growth-partner/ui": ["../../packages/ui/src"]
+    }
+  },
+  "include": ["src"]
+}

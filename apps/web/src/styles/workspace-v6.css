@@ -1,0 +1,428 @@
+/* V6 工作空间：任务名是首屏最大的一行字；起势流线只负责空间感与动势，不抢文字。 */
+.gp-v6-workspace {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 26px;
+  color: var(--color-ink);
+}
+
+/* ── 空态：文案在上，流线在中下部；两者不共用一列 ───────────────── */
+.gp-v6-workspace-empty {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(200px, 1fr);
+  gap: 0;
+  min-height: min(560px, calc(100vh - 230px));
+}
+
+.gp-v6-workspace-empty-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.gp-v6-workspace-empty-copy h1 {
+  margin: 0 0 14px;
+  color: var(--color-ink);
+  font-family: var(--font-family-display);
+  font-size: clamp(34px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.gp-v6-workspace-empty-copy > p {
+  max-width: 30em;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.gp-v6-workspace-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.gp-v6-workspace-empty-actions .gp-btn {
+  min-height: 46px;
+  padding-inline: 22px;
+  font-weight: 600;
+}
+
+.gp-v6-scene-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.gp-v6-scene-link span {
+  color: var(--color-accent);
+}
+
+/* 流线锚点：向两侧出血，避免看起来是内容列里的一个组件。 */
+.gp-v6-workspace-lift {
+  position: relative;
+  width: calc(100% + var(--spacing-xl) * 2);
+  min-height: 200px;
+  margin-inline: calc(var(--spacing-xl) * -1);
+  pointer-events: none;
+}
+
+/* ── 有任务态：真实任务名最大，摘要/阶段/主按钮共用同一条左对齐线 ── */
+.gp-v6-workspace-focus {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(170px, 1fr);
+  gap: 0;
+  min-height: min(520px, calc(100vh - 250px));
+  padding: 20px 0 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.gp-v6-workspace-focus-object {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-width: 0;
+  max-width: 680px;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.gp-v6-workspace-focus-object > .gp-section-label {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.gp-v6-workspace-focus-object h1 {
+  max-width: 16em;
+  margin: 12px 0 14px;
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+  font-family: var(--font-family-display);
+  font-size: clamp(40px, 4.6vw, 62px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.gp-v6-workspace-current-summary {
+  display: -webkit-box;
+  max-width: 44em;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.gp-v6-workspace-current-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 16px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.gp-v6-workspace-current-meta > span {
+  color: var(--color-accent);
+}
+
+.gp-v6-workspace-focus-object > .gp-btn {
+  min-height: 46px;
+  margin-top: 24px;
+  padding-inline: 24px;
+  font-weight: 600;
+}
+
+.gp-v6-workspace-focus-object > .gp-btn > span {
+  margin-left: 18px;
+}
+
+.gp-v6-workspace-secondary-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--color-border);
+}
+
+.gp-v6-workspace-secondary-actions .gp-btn {
+  min-height: 38px;
+}
+
+.gp-v6-workspace-others {
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.gp-v6-workspace-others > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.gp-v6-workspace-others h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-family-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.gp-v6-workspace-others > header > span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.gp-recent-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 70px minmax(0, 1fr) minmax(86px, auto) 96px 18px;
+  gap: 0 12px;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.gp-recent-row:hover {
+  background: color-mix(in srgb, var(--color-surface) 76%, transparent);
+}
+
+.gp-recent-row .gp-recent-type {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: start;
+  padding-top: 3px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.gp-recent-row > strong {
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.gp-recent-summary {
+  grid-column: 2;
+  grid-row: 2;
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.gp-recent-row .gp-recent-status {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.gp-recent-time {
+  grid-column: 4;
+  grid-row: 1 / 3;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gp-recent-row .gp-recent-arrow {
+  grid-column: 5;
+  grid-row: 1 / 3;
+  color: var(--color-accent);
+}
+
+.gp-v6-workspace-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 18px;
+}
+
+.gp-v6-workspace-error {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.gp-v6-workspace button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .gp-v6-workspace-empty {
+    min-height: min(500px, calc(100vh - 210px));
+  }
+
+  .gp-v6-workspace-focus {
+    min-height: min(460px, calc(100vh - 230px));
+  }
+
+  .gp-v6-workspace-lift {
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+  }
+
+  .gp-recent-row {
+    grid-template-columns: 58px minmax(0, 1fr) 18px;
+  }
+
+  .gp-recent-row .gp-recent-status,
+  .gp-recent-time {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .gp-v6-workspace-empty {
+    min-height: 0;
+    padding: 18px 0 0;
+  }
+
+  .gp-v6-workspace-empty-copy h1 {
+    font-size: 32px;
+  }
+
+  .gp-v6-workspace-empty-copy > p {
+    font-size: 14px;
+  }
+
+  .gp-v6-workspace-empty-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 20px;
+  }
+
+  .gp-v6-workspace-lift {
+    width: calc(100% + 32px);
+    min-height: 170px;
+    margin-inline: -16px;
+  }
+
+  .gp-v6-workspace-focus {
+    min-height: 0;
+    padding-top: 18px;
+  }
+
+  .gp-v6-workspace-focus-object h1 {
+    max-width: 100%;
+    font-size: 34px;
+  }
+
+  .gp-v6-workspace-current-summary {
+    -webkit-line-clamp: 3;
+  }
+
+  .gp-v6-workspace-secondary-actions {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .gp-v6-workspace-others h2 {
+    font-size: 19px;
+  }
+
+  .gp-recent-row {
+    min-height: 88px;
+    grid-template-columns: 50px minmax(0, 1fr) 16px;
+    padding-inline: 2px;
+  }
+}
+
+/* 减少动效：流线退化为一条静态的疏点带，仍保留方向感。 */
+@media (prefers-reduced-motion: reduce) {
+  .gp-v6-workspace-lift {
+    background: radial-gradient(circle, var(--color-accent) 0 1px, transparent 1.4px);
+    background-size: 19px 19px;
+    opacity: 0.12;
+  }
+}
+
+html[data-reduced-motion='true'] .gp-v6-workspace-lift {
+  background: radial-gradient(circle, var(--color-accent) 0 1px, transparent 1.4px);
+  background-size: 19px 19px;
+  opacity: 0.12;
+}
+
+/* V8.2：内容优先布局。没有时间场装饰时，任务也不能被一块空白推到半屏以下。 */
+.gp-app[data-time-field='off'] .gp-v6-workspace-empty {
+  grid-template-rows: auto;
+  min-height: auto;
+  padding-bottom: 8px;
+}
+.gp-app[data-time-field='off'] .gp-v6-workspace-focus {
+  grid-template-rows: auto;
+  min-height: auto;
+  padding-top: 4px;
+}
+.gp-app[data-time-field='off'] .gp-v6-workspace-lift { display: none; }
+.gp-app[data-time-field='off'] .gp-v6-workspace-secondary-actions {
+  padding-block: 14px 10px;
+}
+.gp-app[data-time-field='off'] .gp-v6-workspace-others {
+  padding-top: 14px;
+}
+
+/* The task and its follow-up controls belong together. Let the cloud occupy the
+   surrounding viewport instead of reserving a separate empty screen for it. */
+.gp-v6-workspace-focus,
+.gp-v6-workspace-empty {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 20px;
+}
+.gp-v6-workspace-lift { min-height: 0; height: 64px; }
+.gp-v6-workspace-focus-object { padding: 12px 0 18px; }
+.gp-v6-workspace-focus-object h1 { font-size: clamp(34px, 4vw, 52px); }
+.gp-v6-workspace-secondary-actions { flex-wrap: wrap; padding: 12px 0; }
+.gp-app[data-time-field='cloud'] .gp-v6-workspace-lift { display: none; }
+.gp-app[data-time-field='cloud'] .gp-v6-workspace-secondary-actions { width: fit-content; }

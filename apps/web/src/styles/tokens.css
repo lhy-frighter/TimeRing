@@ -1,0 +1,422 @@
+﻿/* ============================================================================
+   成长合伙人 · 设计令牌 v6「朱印账 × 时之环」
+   基于 v5 三层令牌纪律；R2.1 的全视口时间背景与纸墨工作面共用此文件。
+   ----------------------------------------------------------------------------
+   方向契约：docs/DESIGN.md（UI 重设计 v3，单一方向事实来源）。
+   三层结构与「组件零硬编码视觉值」架构纪律原样保留。新增界面/按钮/组件时，
+   只允许消费第 2、3 层：
+     LAYER 1 · 基础层  --palette-* / --step-*      原料，组件里禁止直接引用
+     LAYER 2 · 语义层  --color-* / --glass-* ...   深浅映射；.dark 只覆盖色彩
+     LAYER 3 · 组件层  --btn-* / --card-* ...      现成配方，组件直接取用
+
+   【单一主题 v5】墨纸手账与星渊两套主题已删除；只有一套主题的浅色 + 深色：
+     :root            —— 浅色
+     .dark            —— 深色
+   规则：
+   1. 组件零硬编码视觉值——颜色、字号、圆角、时长、层级只引用 var(--xxx)。
+   2. 出现新的视觉需求 → 先在本文件加令牌，再在组件里使用。
+   3. 运行时主题（外观设置的自定义点缀色）直接覆盖 --color-accent，派生量用 color-mix 自动跟随。
+   4. 材质三分区（DESIGN.md §2 核心纪律）：
+        纸墨层 = 页面/表单/卡片：墨线 1px + 圆角 3px + 零模糊零阴影；
+        玻璃层 = 浮层卡：透明填充 + 镜面高光边 + 内高光，圆角 10px，禁 backdrop-blur；
+        3D 层  = 沙漏独占（three.js）；浮层 DOM 一律不叠 3D 画布。
+   ========================================================================== */
+
+/* ════════════════════════════════════════════════════════════════════════
+   LAYER 1 · 基础层（主题无关的原料 + 尺度）
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── 色板 · 纸与墨（暖，非纯黑）── */
+  --palette-paper-50: #F7F5F0;      /* 清水纸 */
+  --palette-paper-100: #EFEEE8;
+  --palette-paper-200: #E7E4DC;
+  --palette-paper-300: #D8D4CA;
+  --palette-ink-900: #252A2D;       /* 墨 */
+  --palette-ink-700: #4C5558;
+  --palette-ink-500: #687174;       /* 冷灰 · 描边与图元用，不用于正文 */
+  --palette-ink-550: #6F6A62;       /* muted · 浅色（暖灰；D-14：正文与占位符 ≥4.5:1） */
+  --palette-ink-300: #AAA69C;       /* muted · 深色 */
+  /* ── 色板 · 夜墨（深色主题）── */
+  --palette-night-900: #161513;     /* 夜墨（深色页面底） */
+  --palette-night-800: #1D1B18;
+  --palette-night-700: #23211D;
+  --palette-night-600: #2E2B26;
+  --palette-night-text: #EDE9E1;    /* 米 */
+  --palette-night-text-disabled: #5E594F;
+  /* ── 色板 · 朱（accent 唯一入口，浅/深成对）── */
+  --palette-vermilion-500: #A83C2A;
+  --palette-vermilion-400: #D36A52;
+  /* ── 色板 · 状态与扩展 ── */
+  --palette-moss-500: #5B7553;      /* 成功 */
+  --palette-gold-500: #D9B36A;      /* 鎏金 · 3D 沙漏深色金属沿口 */
+  --palette-indigo-500: #3D5A80;    /* 信息 */
+
+  /* ── 字号阶梯 ── */
+  --step-display: 30px;
+  --step-stat: 28px;
+  --step-hero: 26px;
+  --step-page-title: 20px;
+  --step-section-title: 17px;
+  --step-card-title: 16px;
+  --step-body: 14px;
+  --step-aux: 13px;
+  --step-caption: 12px;
+  --step-micro: 11px;
+
+  /* ── 间距阶梯 ── */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* ── 圆角：纸墨层最大 3px；玻璃层 10px 走 --glass-radius ── */
+  --radius-card: 3px;
+  --radius-button: 3px;
+  --radius-input: 3px;
+  --radius-tag: 2px;
+  --radius-pill: 999px;
+  --radius-bubble-tail: 2px;   /* 聊天气泡"贴说话侧"那一个角；勿用 --radius-tag */
+
+  /* ── 描边宽度 ── */
+  --stroke-hairline: 1px;
+  --stroke-thin: 1px;
+  --stroke-main: 1.5px;
+  --stroke-heavy: 2px;
+  --stroke-strong: 2px;
+  --stroke-nav-active: 3px;
+
+  /* ── 动效时长 ── */
+  --time-instant: 100ms;
+  --time-hover: 180ms;
+  --time-bubble: 250ms;
+  --time-nav: 300ms;
+  --time-panel: 400ms;
+  --time-draw: 500ms;
+
+  /* ── 动效缓动 ── */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── 动效幅度 ── */
+  --lift-hover: -1px;
+  --lift-press: 0px;
+  --scale-press: 0.96;
+  --tilt-emotional: -0.6deg;
+
+  /* ── 堆叠层级（全项目唯一来源；保留两套命名）── */
+  --z-behind: 0;
+  --z-content: 1;
+  --z-nav: 20;
+  --z-mascot: 40;
+  --z-float: 40;
+  --z-overlay: 100;
+  --z-sticky: 100;
+  --z-modal: 150;
+  --z-scrim: 190;
+  --z-drawer: 200;
+  --z-gate: 200;
+  --z-history: 250;
+  --z-settings: 300;
+  --z-toast: 400;
+
+  /* ── 字族（主题无关）：Fraunces 展示/大数字 + Inter 正文/UI + 思源黑回退；
+         woff2 由 fontsource 包本地打包（global.css @import），无 CDN ── */
+  --font-family-display: 'Fraunces Variable', 'Fraunces', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-family-body: 'Inter Variable', 'Inter', 'Source Han Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-family-ui: 'Inter Variable', 'Inter', 'Source Han Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-family-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'SF Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* ── 沙漏签名量 · 时长与缓动（3D 层组件消费；颜色语义在 L2 深浅块）── */
+  --hourglass-drain-duration: 20s;                              /* 流尽时长（D-14） */
+  --hourglass-flip-duration: 4.6s;                              /* 180° 翻转时长 */
+  --hourglass-flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);  /* easeInOutCubic */
+  --hourglass-morph-duration: 900ms;                            /* 沙聚成旋 morph */
+  --hourglass-breath-period: 6s;                                /* 自呼吸周期（~1% 幅度） */
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   LAYER 2 · 语义层 — 浅色（:root 兜底默认）
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* 表面 */
+  --color-paper: var(--palette-paper-50);      /* 页面底 */
+  --color-washi: var(--palette-paper-100);     /* 次级底 */
+  --color-kraft: var(--palette-paper-200);     /* 侧栏 / 高亮底 */
+  --color-kraft-deep: var(--palette-paper-300);
+  --color-divider: var(--palette-paper-300);   /* 分割线 */
+  --color-pure-white: #FFFFFF;                 /* 抬升表面 */
+
+  /* 墨 */
+  --color-ink: var(--palette-ink-900);
+  --color-ink-soft: var(--palette-ink-700);
+  --color-text-muted: var(--palette-ink-550);          /* #6F6A62（D-14 对比度修复：暖灰，不是冷灰 ink-500） */
+  --color-text-disabled: var(--palette-ink-300);
+  --color-text-faint: var(--palette-ink-300);
+
+  /* 点缀（运行时可被外观设置覆盖；派生量自动跟随） */
+  --color-accent: var(--palette-vermilion-500);
+  --color-accent-strong: color-mix(in srgb, var(--color-accent) 82%, var(--color-ink));
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --color-accent-wash: color-mix(in srgb, var(--color-accent) 5%, transparent);
+
+  /* 状态 */
+  --color-success: var(--palette-moss-500);
+  --color-warning: #C08A3E;
+  --color-danger: var(--color-accent);          /* 危险与朱同源（D 色板） */
+  --color-info: var(--palette-indigo-500);
+  --color-ai: #3F6965;
+  --color-confirmed: var(--color-accent);
+  --color-draft: var(--color-text-muted);
+
+  /* 遮罩与混合表面 */
+  --scrim: color-mix(in srgb, var(--color-ink) 24%, transparent);
+  --surface-veil: color-mix(in srgb, var(--color-paper) 60%, transparent);
+  --glow-ground-wash: color-mix(in srgb, var(--color-ink) 6%, transparent);
+
+  /* 表面层级：底色明度 × 描边权重，纸墨层不用投影 */
+  --surface-page: var(--color-paper);
+  --surface-sunken: color-mix(in srgb, var(--color-washi) 72%, var(--color-paper));
+  --surface-card: color-mix(in srgb, var(--color-paper) 94%, transparent);
+  --surface-raised: var(--color-pure-white);
+  --surface-overlay: color-mix(in srgb, var(--color-paper) 96%, transparent);
+  --hairline-color: color-mix(in srgb, var(--color-ink) 16%, transparent);
+
+  /* 玻璃层（浮层卡专用；禁 backdrop-blur，层级靠填充/高光边/柔和落影） */
+  --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.28));
+  --glass-underlay: color-mix(in srgb, var(--color-paper) 52%, transparent);  /* 浅色垫底护文字可读性 */
+  /* 阅读层：长表单/抽屉/计划面板的底色。半透明玻璃直接铺在正文下会透字，
+     所以这些面必须压一层 ≥0.98 的实色垫底；装饰（高光/落影）仍在外沿淡出。 */
+  --reading-surface: color-mix(in srgb, var(--color-paper) 98%, transparent);
+  --glass-rim: rgba(255, 255, 255, 0.55);
+  --glass-highlight: rgba(255, 255, 255, 0.8);
+  --glass-shade: rgba(27, 25, 22, 0.06);
+  --glass-shadow: 0 1px 2px rgba(27, 25, 22, 0.05), 0 12px 32px rgba(27, 25, 22, 0.10);
+  --glass-radius: 10px;
+  --card-edge-highlight: rgba(255, 255, 255, 0.6);  /* 纸墨卡上缘触感光（threeui 工艺） */
+
+  /* 沙漏签名量 · 色彩（3D 层组件按深浅读取） */
+  --hourglass-sand: #33291D;            /* 墨砂 */
+  --hourglass-sand-accent: var(--palette-vermilion-500);  /* 朱砂流（≈10%） */
+  --hourglass-fresnel: #55504A;         /* 菲涅尔轮廓光 · 浅=暖灰 */
+  --hourglass-metal: #2B2622;           /* 金属沿口 · 浅=石墨银 */
+  --hourglass-shell: #FFFFFF;           /* 玻璃壳本色 */
+
+  /* 字号（引用阶梯） */
+  --font-size-display: var(--step-display);
+  --font-size-stat: var(--step-stat);
+  --font-size-hero: var(--step-hero);
+  --font-size-page-title: var(--step-page-title);
+  --font-size-section-title: var(--step-section-title);
+  --font-size-card-title: var(--step-card-title);
+  --font-size-h2: var(--step-page-title);
+  --font-size-h3: var(--step-section-title);
+  --font-size-h4: var(--step-card-title);
+  --font-size-body: var(--step-body);
+  --font-size-aux: var(--step-aux);
+  --font-size-caption: var(--step-caption);
+  --font-size-micro: var(--step-micro);
+
+  /* 行高 / 字重 / 字距 */
+  --line-height-title: 1.3;
+  --line-height-tight: 1.2;
+  --line-height-body: 1.7;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --letter-spacing-wide: 0.08em;
+  --letter-spacing-caps: 0.12em;
+  --letter-spacing-display: 0.01em;
+
+  /* 布局 */
+  --layout-sidebar-expanded: 208px;
+  --layout-sidebar-w: 208px;
+  --layout-sidebar-collapsed: 64px;
+  --layout-content-max: 960px;
+  --layout-chat-max: 760px;
+  --layout-topbar-height: 56px;
+  --layout-hero-backdrop: 100vh;
+  --layout-min-touch-target: 44px;
+  --layout-min-touch: 44px;
+
+  /* 常用间距别名 */
+  --spacing-xxs: var(--space-2xs);
+  --spacing-xs: var(--space-2xs);
+  --spacing-sm: var(--space-xs);
+  --spacing-md: var(--space-md);
+  --spacing-lg: var(--space-lg);
+  --spacing-xl: var(--space-xl);
+  --spacing-gutter: var(--space-md);
+  --spacing-section: 36px;
+
+  /* 纸纹噪点：v5 降为极淡（设置内可关闭 → 置 0） */
+  --paper-texture-opacity: 0.035;
+
+  /* 焦点环（可访问性硬约束） */
+  --focus-ring: 2px solid var(--color-info);
+  --focus-ring-offset: 2px;
+}
+
+/* 深色 = 夜墨（不是反色）：只换色彩语义，版式/动效不动 */
+.dark {
+  --color-paper: var(--palette-night-900);
+  --color-washi: var(--palette-night-800);
+  --color-kraft: var(--palette-night-700);
+  --color-kraft-deep: var(--palette-night-600);
+  --color-divider: var(--palette-night-600);
+  --color-pure-white: #201E1A;
+
+  --color-ink: var(--palette-night-text);
+  --color-ink-soft: color-mix(in srgb, var(--palette-night-text) 70%, var(--palette-night-600));
+  --color-text-muted: var(--palette-ink-300);          /* #A8A294（D-14 对比度修复） */
+  --color-text-disabled: var(--palette-night-text-disabled);
+  --color-text-faint: var(--palette-night-text-disabled);
+
+  --color-accent: var(--palette-vermilion-400);
+  --color-accent-strong: color-mix(in srgb, var(--color-accent) 80%, var(--color-ink));
+
+  --scrim: color-mix(in srgb, var(--palette-night-900) 55%, transparent);
+  --surface-veil: color-mix(in srgb, var(--color-paper) 55%, transparent);
+
+  --surface-page: var(--palette-night-900);
+  --surface-sunken: #121110;
+  --surface-card: var(--palette-night-700);
+  --surface-raised: #2A2723;
+  --surface-overlay: color-mix(in srgb, var(--palette-night-700) 96%, transparent);
+  --hairline-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
+
+  /* 玻璃层 · 深色反转（金辉透玻璃是深色的灵魂，垫底为透明） */
+  --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  --reading-surface: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  --glass-underlay: transparent;
+  --glass-rim: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --glass-shade: rgba(0, 0, 0, 0.2);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.42);
+  --card-edge-highlight: rgba(255, 255, 255, 0.05);
+
+  --glow-ground-wash: color-mix(in srgb, var(--hourglass-metal) 9%, transparent);
+
+  /* 沙漏签名量 · 深色=金（D-09：暗色金色光泽、金环、金砂） */
+  --hourglass-sand: #EDD9A6;            /* 金砂 */
+  --hourglass-sand-accent: var(--palette-vermilion-400);
+  --hourglass-fresnel: #E6C98C;         /* 菲涅尔轮廓光 · 深=金 */
+  --hourglass-metal: var(--palette-gold-500);  /* 金属沿口 · 深=鎏金 */
+  --hourglass-shell: #201808;
+
+  --paper-texture-opacity: 0.045;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   LAYER 3 · 组件层 — 现成配方（引用语义色，随主题自动切换）
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* 卡片 */
+  /* 卡片（v5.1 W3：88%→94%——沙漏背景页上正文卡更实，内容浮于背景之上） */
+  --card-bg: color-mix(in srgb, var(--color-paper) 94%, transparent);
+  --card-border: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --card-border-hover: color-mix(in srgb, var(--color-ink) 34%, transparent);
+  --card-border-strong: var(--color-ink);
+  --card-outline: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  --card-highlight-bg: color-mix(in srgb, var(--color-kraft) 34%, var(--color-paper));
+  --card-highlight-border: color-mix(in srgb, var(--color-accent) 45%, var(--color-ink));
+  /* 主角卡：粗墨线 + 极淡 accent 外描边，全页唯一强权重 */
+  --card-featured-bg: var(--surface-raised);
+  --card-featured-border: var(--card-border-strong);
+  --card-featured-outline: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  /* 台账卡：弱化流水，发丝线 + 凹陷底 */
+  --card-ledger-bg: var(--surface-sunken);
+  --card-ledger-border: var(--hairline-color);
+  /* 虚线候选卡 */
+  --card-dashed-border: color-mix(in srgb, var(--color-ink) 28%, transparent);
+
+  /* 按钮：主按钮 = 墨底纸字（v5 编辑感；深色自动反转），hover 向朱微暖 */
+  --btn-bg-primary: var(--color-ink);
+  --btn-fg-primary: var(--color-paper);
+  --btn-border-primary: var(--color-ink);
+  --btn-bg-primary-hover: color-mix(in srgb, var(--color-ink) 86%, var(--color-accent));
+  --btn-bg-secondary: var(--surface-veil);
+  --btn-fg-secondary: var(--color-ink);
+  --btn-border-secondary: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  --btn-fg-ghost: var(--color-text-muted);
+  --btn-fg-ghost-hover: var(--color-ink);
+  --btn-radius: var(--radius-button);
+  --btn-height: 40px;
+  --btn-height-sm: 32px;
+
+  /* 输入 */
+  --input-bg: var(--color-kraft);
+  --input-bg-quiet: var(--surface-veil);
+  --input-border: var(--color-divider);
+  --input-border-focus: var(--color-accent);
+  --input-radius: var(--radius-input);
+
+  /* 导航 / 侧栏（v5 D-23：全透明融入氛围——左右同一张画布，分隔交给留白与光） */
+  --nav-active-bar: var(--color-accent);
+  --nav-hover-bg: color-mix(in srgb, var(--color-paper) 50%, transparent);
+  --sidebar-bg: transparent;
+  --sidebar-border: color-mix(in srgb, var(--color-ink) 7%, transparent);
+
+  /* 圆球吉祥物（Orb 原样保留，不许改形象；--orb-* 原样保留） */
+  --orb-size: 72px;
+  --orb-color: var(--color-ink);
+  --orb-eye-color: var(--color-paper);
+  --orb-ring-opacity: 0;
+
+  /* 液态图标描边（24px 网格 / 1.7px 圆头，FX-03） */
+  --icon-stroke: 1.7px;
+}
+
+.dark {
+  --card-featured-outline: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   LAYER 4 · 兼容别名 — 早期组件用过的一批变量名，语义层从没定义过。
+   它们曾被写进 41 处内联样式且没有 fallback：浏览器于是静默丢掉边框、
+   把文字颜色退回继承。这里统一映射到上面真实存在的语义令牌，
+   深色主题因为转发目标本身会在暗色块里重定义，所以自动跟随，不需要各写一遍。
+   新代码请直接使用映射目标，不要再用这一层。
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* 文字 */
+  --color-text: var(--color-ink);
+  --color-text-secondary: var(--color-ink-soft);
+  --text-muted: var(--color-text-muted);
+
+  /* 线 / 面 */
+  --color-border: var(--color-divider);
+  --color-rule: var(--color-divider);
+  --color-line: var(--color-divider);
+  --border-subtle: var(--color-divider);
+  --color-bg: var(--color-paper);
+  --color-surface: var(--surface-card);
+  --color-surface-alt: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+
+  /* 状态 */
+  --danger: var(--color-danger);
+  --warning: var(--color-warning);
+
+  /* 字号（早期页面标题写法） */
+  --font-size-title: var(--font-size-page-title);
+}
+
+/* ── 减少动效：系统偏好 + 应用内开关两条路都收敛 ── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --time-bubble: var(--time-instant);
+    --time-panel: var(--time-instant);
+    --time-draw: var(--time-instant);
+  }
+}
+.reduce-motion {
+  --time-bubble: var(--time-instant);
+  --time-panel: var(--time-instant);
+  --time-draw: var(--time-instant);
+}

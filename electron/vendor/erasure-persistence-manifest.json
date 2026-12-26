@@ -1,0 +1,2107 @@
+{
+  "schema": "gp-erasure-persistence-manifest/v2",
+  "matrix_version": "gp-erasure-matrix-v1",
+  "scope": {
+    "roots": [
+      "electron",
+      "packages"
+    ],
+    "excluded_roots": [
+      "apps",
+      "docs",
+      "scripts"
+    ],
+    "excluded_dirs": [
+      "vendor",
+      "node_modules",
+      "dist",
+      "build",
+      "out",
+      "coverage",
+      "docs",
+      "__tests__",
+      "__mocks__",
+      "fixtures",
+      "test",
+      "tests"
+    ],
+    "rationale": "N-6 证明范围限于 file/triple-authoritative 生产路径；Browser 后端由既有禁入门保证",
+    "scanned_roots": [
+      {
+        "root": "electron",
+        "files": 121
+      },
+      {
+        "root": "packages",
+        "files": 103
+      }
+    ],
+    "scanned_files": 224
+  },
+  "not_materialized_kinds": [
+    "session_projection",
+    "derived_index",
+    "export_cache",
+    "coordinator_temp"
+  ],
+  "materialized_kinds": [
+    "view_cache"
+  ],
+  "registry_commitment": "985276b37fb67c25094e571a09ca83e08130314e721bba394b3752eb109ca946",
+  "files_commitment": "cd3037700c81d41b037dd3be240c217fcf337260991470a6e9cdab360b352824",
+  "ok": true,
+  "violations": [],
+  "files": [
+    {
+      "path": "electron/lib/agent-runtime/agent-gateway.cjs",
+      "sha256": "2b940594197aa80d2bf41a2383c67952a45605799cde93328dde24b66bd2fef4",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent-runtime/fake-harness.cjs",
+      "sha256": "893d65d27ee12330b129992235f23142d1063510fecda60236c0869b103fe0fd",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent-runtime/harness-port.cjs",
+      "sha256": "d5bd8612ea757a72b535de602a6f8877279f4f2af8b7288e16305146e1768093",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent-runtime/null-harness.cjs",
+      "sha256": "85b6b76d2aabab7c05602eb5e4f62d9017766ccb6a8e475df4cce02c13ae0005",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent/agent-run-broker.cjs",
+      "sha256": "0ea4b245d79cb84067b237fa63563d3c494d20766616159eed5dcbba265dfd4b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent/agent-run-runtime.cjs",
+      "sha256": "0d05f4a8ba2d2db20ac98f16600c2d6d4f9b2f4daf1dbc1d7e13b00e0e65034b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent/knowledge-projection.cjs",
+      "sha256": "d6067b33d22f6231758ff9a6a961ce257aec99550511698a33ac892c9a21065a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent/pi-harness.cjs",
+      "sha256": "cfd44758a370475a9e8f0e0c99f793e1a6a76660ccc93cd5cdf974db3fa3b6cc",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent/pi-model-bridge.cjs",
+      "sha256": "d7f8ea9413ed1e3e6b3f664e7dd839fbb9e0f7cb7facf12f19453562fb31613f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent/pi-worker-entry.cjs",
+      "sha256": "b229da14adf68da716eec14716cfa04f108f917769265cbd53c9349ba31bbc4d",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent/pi-worker-host.cjs",
+      "sha256": "1970e3343afdca7b0d708f5b62d89a7f480baa6ee918fd9e7e0b612af3347a8c",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/agent/pi-worker-protocol.cjs",
+      "sha256": "dde89d0c58020838fea01dd02929b22013acd3f2193bf838d9d02110752186b0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/attach-plan.cjs",
+      "sha256": "3ad5c690eaf8a564481f3b0ef04dd2e23697e10fff32aaa017cd880c21c3a859",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/agent-builder-protocol.cjs",
+      "sha256": "359a6f718575c83e742b5e1719fd5af9b3b9199ae9b59fc0440bd3add4781488",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/builder-controller.cjs",
+      "sha256": "1cc08394db241c28cb7c77083554446aef133d2dbc4603d22fa2361362b1feda",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/builder-execution-port.cjs",
+      "sha256": "0e19b24f83786b90fa365cd49616774c489e78718dc73815e51f41676c619c28",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/builder-isolation.cjs",
+      "sha256": "334437f0cdf2db45c8987f7c95a05d397b8910af3f9d6081abcd820cc39249bc",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/builder-run-broker.cjs",
+      "sha256": "03f712b69a078875d8504d9ce79f9ccb396249059581dba812f1c84c87bb45a9",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/builder-run-records.cjs",
+      "sha256": "9685cbacac7547c6286f3bd68f6574d5c4855371723e9f25d8c537566735c489",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/builder-task-registry.cjs",
+      "sha256": "08e0400979da87e941f33e5a5d039c0652a32e59fb28f7635dea6983424234ed",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/builder-test-entry.cjs",
+      "sha256": "ae570a8b98612c7643ba579ee08c9115e94bc4475bd62982808ce014ec809b13",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/builder-tool-gateway.cjs",
+      "sha256": "036eb840a5cd286b1f261ce03914ffd36f5e94aecec573b4fee0ad103e0b4876",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/deterministic-builder.cjs",
+      "sha256": "97c5dd2a91059bbd6ec44cf5b976f3e0ef7975e8af9f5d5750eadb2d01759888",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/pi-builder-port.cjs",
+      "sha256": "c562ca64ff4a113c57699c6cc68ff9106eb2f275c4cd32d45472749152b2a4d1",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/pi-builder-worker-entry.cjs",
+      "sha256": "240b90b6c434b80a3ea16ea1b5945aa421fdcfbbaa2455381136196ba76f4979",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/builder/pi-builder-worker-host.cjs",
+      "sha256": "ba0230038e1e37d055d694d446f8f280e103596f4f536cda75c0e25430c26e22",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/conversation-runner.cjs",
+      "sha256": "13201e01b6d32999bef3daf4769b7b7e03010a760d44e1a73ee17a1f57a730aa",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/domain-commands.cjs",
+      "sha256": "04415f2959a7672e67756ddd20153f9c3b79ba59295378f4c76ccbb64d75af33",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/copy-group-settlement.cjs",
+      "sha256": "357d37d949c99967413a3e74ebbfdb2bf4b7b9d1bb2cc18cb6a48c0c6230a2ae",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-background.cjs",
+      "sha256": "8288f48836e0aae1c5f59d83da193ba8207cdb77e65020f396c1ed731867ec9b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-bootstrap.cjs",
+      "sha256": "4530f835c5ade3be8d6186b2769691cb6c57162e1f33117ae0ceb8c3134d344a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-capability-evidence.cjs",
+      "sha256": "d486b5bc33692b9277a4a12f6d852e41ca505c620bedacd126f8947bee51d26e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-confirmation.cjs",
+      "sha256": "ef20a19c1b863630cedba4fa530c3366ab1884009e58673146c11c1dcf2beae0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-coordinator.cjs",
+      "sha256": "3d96c57a640d574a5917636407b5b3bb18871824f611075088a8b2a44ec74d9a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-drafts.cjs",
+      "sha256": "cf2654ac19e614bc1ca20eeecb2cf4bdcd9ddab9e994fd16ccd48cec220ac28a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-fs.cjs",
+      "sha256": "5618a301029382d2cc6a9c1e8dd4652df267820c6b2ebb6dec1a98c5f18a958f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": true
+    },
+    {
+      "path": "electron/lib/erasure/erasure-journal-store.cjs",
+      "sha256": "88104eabb1fa3cb96e6164da4911ea75da3970ed57bc90094546fa6537271551",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-maintenance.cjs",
+      "sha256": "f08f977fac8d941cf9657d9dcb1d6706d772a5897c2d46cce5f9d18bc6a672f9",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-runtime.cjs",
+      "sha256": "aad0ad8f765708827affb86b687fa811a0ffad3505e475902149f3aab89aabc0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-scene-instances.cjs",
+      "sha256": "fd84c7979c2d20de2bed2e38821eb7cfe1a6cd69bda3aa518c431ec60771627c",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-scene-synthesis.cjs",
+      "sha256": "cba8ff0e27d57b30a3afe3a31d004d2d99c2327b946197501845e54a2b5a8b2a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/erasure-workbench-sessions.cjs",
+      "sha256": "0bb56dd8929c82b21f758d046d8a332c9cfb1c0041eec1755fafd2bc84ece2de",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/evidence-body-store.cjs",
+      "sha256": "debea2c36639224f8ed6abe254589b37cc26c56312b7f1583a82814833244f9f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/hmac-key-store.cjs",
+      "sha256": "13d321d46dab971d8623fa150d280ab73b369461787c5817c959ed931a1da5bc",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/persistence-gate.cjs",
+      "sha256": "ec95be51e660bbcb85ec8b14522399e7cbbdbfdc7bfd43ec73771d233c0f0ea0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": true
+    },
+    {
+      "path": "electron/lib/erasure/persistence-write-classifier.cjs",
+      "sha256": "7565271345eacee6758c2ecd8afd0b73ceab9c6febea6c1868c562715cd5eda7",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": true
+    },
+    {
+      "path": "electron/lib/erasure/plan-body-store.cjs",
+      "sha256": "9d1b3696ae4481472515abbaa3b73c16cd1a146c3dfdcf04d38c7fa8df90c9fc",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/erasure/receipt-store.cjs",
+      "sha256": "ad2100b1d1f4b2cc3b2e26a244f36f0975b4556f54c54a4083a5f08cfbf2d04d",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/evidence/capability-evidence.cjs",
+      "sha256": "718ed558707fb493091b1c1350ef7e051c9e878d77faa96686cd5bc5f1b83757",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/evidence/evidence-export-ledger.cjs",
+      "sha256": "2fab178eaa6d2912eddbd21251057fea52379bd38456dec9fd3eb087f7a3c46a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/external-skill/external-capability-catalog.cjs",
+      "sha256": "f731e7562e328e32bf1db243177afb4af62d8f3a49e30fffe69bc65678c407c1",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/external-skill/external-skill-fetch.cjs",
+      "sha256": "675a65a77f8bb10aecc7571ce2ec34580bea51486526bd5a286b0f36347b27d0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/external-skill/external-skill-intake.cjs",
+      "sha256": "98fb2324c3f3d0204eb0834ef226dc0941103558f5f5b856031165d1934957d5",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/external-skill/external-skill-rules.cjs",
+      "sha256": "ecc0fc28f6b96a657adcb2df43a766a861b88d1df3a8faf087b1376ad3f066a1",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/external-skill/external-skill-runner.cjs",
+      "sha256": "83c8caada5ab8f69630ffc7252b70587b551f989e555923555dacc3c720cf6de",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/external-skill/external-skill-service.cjs",
+      "sha256": "f80895205fce4d583a4afe7e7a416c17f118d2a9603c591d08baa639138e287e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/external-skill/external-skill-store.cjs",
+      "sha256": "c144ed7b57b0e66d1f83f27ad9242e4e03196e8a1caabdefe7cbd4f1a9cc97d5",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/mcp/connections.cjs",
+      "sha256": "71491dfeb838d4f1a3a3970ffad7f6a0db7f90cf896239c26bf0af08eb464227",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/mcp/server.cjs",
+      "sha256": "e95a65a4918daa1fc584b2ff504fcfc03603784c75efb21c6b83fa779b1666ea",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/mcp/today-core.cjs",
+      "sha256": "ed513e0ae76ae9dcfec4e4740dc1cecc3fcc1b18edf60b81f4eaa69d9fdcd8b2",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/a-payload-from-cutover.cjs",
+      "sha256": "3fa4aae8c5c93d4c96d28072c1576598ba0a57128c40d2bffb1b4736a2e58f81",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/activation-bootstrap.cjs",
+      "sha256": "fa38857d7866bf0cd458b81d313da57cde543fa7b24327b476052d731ace7cb1",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/activation-coordinator.cjs",
+      "sha256": "4cac4354e966277e019ceed2800954142b393ddeedf580055bf36aee87257c23",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/activation-receipt.cjs",
+      "sha256": "d1dc72112671ef1ceec862b36a940a10883b9ebdfa76ab5680fd3855902bcef4",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/archive-settlement-store.cjs",
+      "sha256": "3100a7f2eb6588ec2e669eebf26a24e5d79b21b6e85346d04c7f6a82ea85a2ce",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": true
+    },
+    {
+      "path": "electron/lib/migration/b-payload-from-shadow.cjs",
+      "sha256": "2d93a0a8e389cf23245da7c46ea3910f4bfc7668dbf85451c3229d67d49ebe8a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/cutover-commit.cjs",
+      "sha256": "390afe6790fbf934fd203ca9c035dd2606f93e5c32d27cf43e21ffd18799c8d3",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/cutover-manifest.cjs",
+      "sha256": "6998dd48710467a3e2f6b60de6360bc8ac709f8d76ddc7169711f3695a804437",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": true
+    },
+    {
+      "path": "electron/lib/migration/encrypted-backup.cjs",
+      "sha256": "44a33e19e1479373dbff635f5bf326bfb2426f5770773512411ffcc396ec0220",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/finalize-cutover.cjs",
+      "sha256": "45338deff6f521c7a1e95f157b29c9bd5b449bd290859e5362625e7df78a1414",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/idempotency-gc-runner.cjs",
+      "sha256": "59145121a501c8da6920c99dcdb027aed1bf3925bf1597f374d387c0f6069513",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/key-protector.cjs",
+      "sha256": "48201bf8342d8db0d625a3a28dabc4b3b8d5ea7dfe81accb58ec8413320a4403",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/legacy-asset-registry.cjs",
+      "sha256": "8db9cc54fa44356dac48c99e83a54a61a99a3d2d212a18874a75c7cff2cd69de",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/legacy-audit.cjs",
+      "sha256": "3746d5cde487dab23bf94143c481e229c76b7a59433c7cbc6faa06b141abe48f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/legacy-convert.cjs",
+      "sha256": "96770870d0218bc3de6e94712d2e2e7cab2ef12edd443d5e2d17aee21b2352bb",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/legacy-event-archive.cjs",
+      "sha256": "6d8cd0990c3c06e1ed94187f4d31086ffa6a2ef7dede053b142c6956f0d4685e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/legacy-workspace-convert.cjs",
+      "sha256": "2f85ebaf40ca9b4a89cdc0644722362de16f9751b95d93a540b7fd1538084f76",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/migration-admission.cjs",
+      "sha256": "a2910e5b830a22febb3d70577916b26d544327b37a66cd1c2e49b9e9d2ea203c",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/migration-controller.cjs",
+      "sha256": "d0524ee8f8aac8533cb93b4a6db680df13fb163d99fc900a566244fa237311d8",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/migration-orchestrator.cjs",
+      "sha256": "6dff3a9fd9aaf23b01080b1e8750542ea6ab3e4204328282589b98dfada6f207",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/migration-session.cjs",
+      "sha256": "45e687df9dda0048711ad6017db79e6bde45824d13fb8f5126135769a84a39bf",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/offline-shadow-reader.cjs",
+      "sha256": "e7f100550370b472ce87d849d293b03cc9a70e49ed21fed0a94b83fce13812da",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/post-cutover-bootstrap.cjs",
+      "sha256": "fd11dd396f744fbe000a09295b2fccb434d4b394b2c9a63d6d3874dd44f57b2f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/quarantine-settlement-store.cjs",
+      "sha256": "29780bd48c23e85c6e915000886e9c37da737a9a74ed76e35664a46b8c373973",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/quarantine.cjs",
+      "sha256": "c1eda5535547c5e0a5da732a99f38457a0fb1a46fe5d5f1bf6047df74de9fe2c",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/rollback-retention.cjs",
+      "sha256": "c06d0192dec344347d1b74934a71eace4e26c20d2588ad5bc5199e729e15c8bd",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/safe-seal.cjs",
+      "sha256": "a5c558e7c6a83919636c44350c90f26156dcdeed834f0d3dadb8270a950b03ec",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/migration/staging-store.cjs",
+      "sha256": "3daeb9bf0c8602978ed4a7907911b86163abc582451a23fb22d74c8fe7a19bac",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/model-gateway.cjs",
+      "sha256": "41d0830980d860d75d80f85409ceb3fcbf12e0fe5fa3d5f790d204224b2e7e6f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scenario/scenario-recommender.cjs",
+      "sha256": "5534c4f4cc2dee6a1ebcc5e25bfc585b58de9a2a39ffa535b255966fad273436",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/network-gateway.cjs",
+      "sha256": "0000b0743d235e37c2521fe83a604aa9f1232daef8deff847b8969409dbb19d0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/openmaic-worker-entry.cjs",
+      "sha256": "fff2b353c1c88b785d237db2f52fb06b62e2a8eda5330ea7fecc9255a4a9f724",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-broker.cjs",
+      "sha256": "d3402c8eeb2628e9041b644f05ff254cba1b301adfde8677dbd529296c67f0c7",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-capability-registry.cjs",
+      "sha256": "d03e196295ab0e97fc2de8b984f4d503df80ccb22227344b49d9838064f5caf3",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-controller.cjs",
+      "sha256": "5b05eb704119dd986ec75d5825daf29fd2effdd81882df82eedc45efa4885843",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-instances.cjs",
+      "sha256": "17810ebe5219623162b549c113ad8470d1ca58adef3564eb4a4b23cb2e3f453d",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-preview-ledger.cjs",
+      "sha256": "ee7152c5b8e5b9bee30e3d937966d160dd8c532c31fe9a7842c570f9c9e160cb",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-run-bindings.cjs",
+      "sha256": "a37ae08745008bd51cfc5bb4b6dfded676f8e6ea776d31cc3b25c2a3ce082475",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-run-scope.cjs",
+      "sha256": "894fe1fa74caa8b2442ca857a1cd97d2660f338f01f238deb8a82a6a45f632f3",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-runtime.cjs",
+      "sha256": "0f0d436638635d0dcb8bd8c767070f813689b943c6645202c96d90fab3fd0e40",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-synthesis.cjs",
+      "sha256": "e70b24fa5bab8438e682ef5c00cd543c3053564e6a40e1dd4dded5e6d81f8b0a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/scene-worker-host.cjs",
+      "sha256": "af89ccc22d1f260728715aeccc86a69bc0b847c09020bb4eae4c61d1818f7f13",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/scene/world-connector.cjs",
+      "sha256": "b94419607039e5e44115948d2c52fbcb4047bd5280316a30bed248ed745ff3a9",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-eval/canvas-skill-candidate.cjs",
+      "sha256": "dfadb92633cbc53836ef0db80ab6a3c26a5c2750690e43b46df7228332ee8893",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-eval/external-skill-eval.cjs",
+      "sha256": "cc588dd6bfdba9f4f64a678a9325607da02cbd00cece31ac476ee0f2cbf9a1c5",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-eval/skill-eval-fixtures-zh-filter.cjs",
+      "sha256": "9c1a95560229843eb4f607c4649613af6180518d528888d3f9776882e460ed63",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-eval/skill-eval-fixtures.cjs",
+      "sha256": "0c3e8c8970ab05a001bd807c9231b4993dc070cfce70180bd31433cf0fdd0655",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-eval/skill-eval-host.cjs",
+      "sha256": "2d69da2fb966960e56ebdfb1d168bfe86b61baa2539c79c8ed9f243254e6b586",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-eval/skill-eval-worker-entry.cjs",
+      "sha256": "36632baae43bff5655e0ee481e3525872df74dba9163bc5bec59bc427bbdbf7b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-eval/skill-eval-worker-host.cjs",
+      "sha256": "e18cb156af5373076c4ee6ff7565773e10be1d08335d3676171bc9cd3a52d4e6",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-eval/skill-evaluator.cjs",
+      "sha256": "0646eb2a7a51ae519bf8deb0a114605ca99f101b324b715533c8a306900af4ae",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-repo/skill-evolution-loop.cjs",
+      "sha256": "6a98d59b8c0a08e0ea342b570466ad504caded06dca53d29ac39df5ba27f35e0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        228,
+        229,
+        230
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/skill-repo/skill-repo-gate.cjs",
+      "sha256": "838351b10d8adff46a1f9c006c7e65ef1af38571151400fb817ccf84e8f3e114",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        576,
+        577,
+        578
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/storage-session.cjs",
+      "sha256": "431d812cb9240c24f455528a25705f79174b9fd9a9dff8abe7b676d9ecedd465",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/transfer/import-error-messages.cjs",
+      "sha256": "cd66251513ea38e03d19c22906d6eac72ee52ce8bbb25ddea3d9ef3ad27a634a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/transfer/import-preview-store.cjs",
+      "sha256": "8b256b42fa91af1652585493ce57b7124f8d67b8b7a20384c77c3f5589c288da",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/transfer/markdown-export-writer.cjs",
+      "sha256": "2583c33e2b30a57ace62b0600e559c72fe3f970732ca77b967b6a558e99d3d4a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/transfer/markdown-import-reader.cjs",
+      "sha256": "1fb508bbcf7a3a5ef41b35dc0753fdb16ab9b40cbcbcac664313685c728f2977",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/lib/workbench/workbench-sessions.cjs",
+      "sha256": "00e063f26e231cdcaae70c5a705f9465c3fa493980e9f7da47ef9ac4e298dc2a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "electron/main.cjs",
+      "sha256": "30d35faee95987105c72f4869771f321f9245c0b9aca8188502a382dc8a07146",
+      "bare_writes": [],
+      "primitive_exempt_lines": [
+        847,
+        848,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861,
+        862,
+        863,
+        864,
+        865,
+        866,
+        867,
+        868,
+        869,
+        870,
+        871,
+        872,
+        873,
+        874,
+        875,
+        876,
+        877,
+        878,
+        879,
+        880,
+        881,
+        882,
+        883,
+        884,
+        885,
+        886,
+        887,
+        888,
+        889,
+        890,
+        891,
+        892,
+        893,
+        894,
+        895,
+        896,
+        897,
+        898,
+        899,
+        900,
+        901,
+        1739,
+        1740,
+        1741,
+        1742,
+        1743,
+        1744,
+        1745,
+        1746,
+        1747,
+        1748,
+        1749,
+        1750,
+        1785,
+        1786,
+        1787,
+        1788,
+        1789,
+        1790,
+        1791,
+        1792,
+        1793,
+        1794,
+        1795,
+        1796,
+        1797,
+        1798,
+        1799,
+        1800,
+        1801,
+        1802,
+        1803,
+        1804,
+        1814,
+        1815,
+        1816,
+        1817,
+        1818,
+        1819,
+        1820,
+        1821,
+        1822,
+        1832,
+        1833,
+        1834,
+        1835,
+        1836,
+        1837,
+        1838,
+        1839,
+        1840,
+        9072,
+        9073,
+        9074,
+        9075,
+        9076,
+        9077,
+        9078,
+        9079,
+        9080,
+        9081,
+        9082,
+        9083,
+        9084,
+        9085,
+        9086,
+        9087,
+        9088,
+        9089,
+        9090,
+        9091,
+        9092
+      ],
+      "exempted": false
+    },
+    {
+      "path": "electron/preload.cjs",
+      "sha256": "7d1f33cf53a784d30172cda346263eb019d89e3f0d68134461f920db021fb81c",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/export/canvas-format.ts",
+      "sha256": "a6744b1f8d98f29b801a69f71235074b81df0e9a6ef80d43cf10e7b756d718c3",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/export/markdown-export.ts",
+      "sha256": "460fdd21018b36794d6a007a5a07df8afe56b96fa254d7d3ec0a95d19227601b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/export/markdown-format.ts",
+      "sha256": "6827eed92c40ae2eb724893f0a9789e758f947ba5a36d735a21753f5dbc6907f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/export/markdown-import.ts",
+      "sha256": "f6f820efbce6d94ce13140b307bb1f059f6c4a5900fed6806a3ca75afc9cd5b1",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/index.ts",
+      "sha256": "ebec816bca1460f5d1d5d177418569e17ed91a59e02333f1492e552720db1c51",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/kernel.ts",
+      "sha256": "a5299baa116739838ac0fb190ef57cb6ef65a9fc0519a4d2a5695ef919bbb588",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/activation-commit.ts",
+      "sha256": "d47a4b2b1902f57efdce687874fbfbd284b28ae640d75129c71cc6ef7c1d2e51",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/archive-settlement.ts",
+      "sha256": "6263ec844fd6b3f2256afdb535d76b389b958e2ac307de2ba83becd10f975672",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/capability-evidence.ts",
+      "sha256": "2386775857abdf1011eb4d4e7af3410a6b997627ab37dd2117048a76e237f03d",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/common.ts",
+      "sha256": "eaa042ff7d4c046d181ca47136a75b534802e34ff22ba91e8643633b8f10d95c",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-commands.ts",
+      "sha256": "98e6d524bdc56f37c35e7157dc420596760f07cf009c6a4e399e1cc1e6f9bad5",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-context.ts",
+      "sha256": "b1dfc7b33dc97ccb38da1761298521e0e1e5b0f7513c40b0c7d10d79a8ad0935",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-conversation.ts",
+      "sha256": "4174c5a109d97c5eec89e72da0c861e0f9b1bdc3826a39e5941f7b6e1fa3af5f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-erasure.ts",
+      "sha256": "6e0c958aecb7cc22ef6ea90c3e17bb9d690c075d0a9fcc65672d01a3a1a40000",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-knowledge.ts",
+      "sha256": "d5d8a8207d3352d38dfd08792ab0a8abcc776da4bb3cbb8ae35405e0a3259a13",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-migration.ts",
+      "sha256": "07bcaa4ead70c11eaf2458665a6dd5d12397c53bd85a1f6fb901dfded8ea3c13",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-question-branch.ts",
+      "sha256": "08769c86707a32fc2057d06a8312eefdf4a6872b74f4cd2b6692c1601c93f7f5",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-question.ts",
+      "sha256": "9f467c320d0050fce96c947c5c96ceb5db2018de71f7ff993bc2126a4d654c2e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-scene.ts",
+      "sha256": "0f9fe49fa4958ce63c3f1af5166b5dd73952ed86c95e3701771dee0b6f61d54b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-source.ts",
+      "sha256": "134499ce2c2bb2e8c9248d62e6837a740df48f94d433cf423034638227f3d0ce",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domain-weekly.ts",
+      "sha256": "ca5560bf1dee6ed6d8c1b1b7e2814fe3372ee32e64696a4a4b19f02b09ba0abe",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/domains.ts",
+      "sha256": "30256dc8326c9c84ee37c52ee1d33d92e2c2ed85e3a461886116d33952543d3f",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/erasure-capability.ts",
+      "sha256": "e1bdd6997514af2b86b49dd69143bc992b1bae58d3ddf9ffecba908864ef25a9",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/erasure-closure.ts",
+      "sha256": "738b0dfecb08208dbf54abecf1b1a8f1a6df8b2c83f1bd48a740fca1b3ab0d01",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/erasure-hard-delete-capability.ts",
+      "sha256": "cfc834bfad1714ea0d834c95222aea10d853e6c37584360638ffa6b1c0517ac8",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/erasure-hmac.ts",
+      "sha256": "3ff41ca65dd21201b89d0f66fb2d6beebc068023048abb74332b2af2661552be",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/erasure-journal.ts",
+      "sha256": "6f48df96f50d6e8076ae97ecfcfe4fda0a24b9ba7344be02deebefae05ca8557",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/erasure-receipt.ts",
+      "sha256": "0d671d54ed95adaab9a2c425c2a3257ac82809e08df98c8ab0de3f9564893a7e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/erasure-status.ts",
+      "sha256": "153f822812cb647b3084f29ae5a593e0cdd247c47c2db91bbe14482a16bd64e0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/event-activation.ts",
+      "sha256": "fd75c86a7094dc2dbac6781edec6c6551df681c8319bb86942b77cfd54094dd0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/event-layers.ts",
+      "sha256": "10153ed0faae0fdfcded6d7f5051f385ab83b2466c891a5e26d30883be5d3fe8",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/event-payload-schemas.ts",
+      "sha256": "a33d712eab9843cbcb04d71ebc5269158521949e386d53e87988eaf35df3e99c",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/event-redaction.ts",
+      "sha256": "e132181e7f95c4425af0d4ad678b3f3135de9cfcddf1bacd64a1cc839d853afe",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/event-registry.ts",
+      "sha256": "00e1f139f311bdc0905c0e396594d3292b4ba775358f89181c074d931b9ec7a5",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/events.ts",
+      "sha256": "6b55d193a3b8ac9c868ece5408fe64f654f282564f0cbcdb606a02e8b292d7ba",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/external-skill.ts",
+      "sha256": "523a0b6fd6ac9ac5cc187cda96621faeddcb16c5531272efe1885362811c5379",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/first-cutover-shadow.ts",
+      "sha256": "184ebfe21e51101c11e716d44c853143c9e9b9576a06812e1ca0095dc0986544",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/governance.ts",
+      "sha256": "bedd758bdb44aa0352a27da08d8f0e5d7b957e58ec58be04ef2cfe4f2dbd1f73",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/import-package-identity.ts",
+      "sha256": "0b3b13fb33f842504dd7f9847f9f48a24b759b4f04718df30e4b3ed7ae60f261",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/import-triple.ts",
+      "sha256": "6711d4da8226fc853963f4402ab90405396ed093a171703a2839f63b994d83df",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/index.ts",
+      "sha256": "ed90ad7f27a4fe27b367b3480a20366bc732b8808e1ecc80114b582486c7ef7d",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/ledger-mode.ts",
+      "sha256": "694d1508e060d4a19c20ac8eb70f8e3f3045963e9747e53a9fbffb83fe1fffe1",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/name-uuid.ts",
+      "sha256": "f60a93bbcb8f27ae647b21ef83aacb18790d3def24c8916389dc152e1ec84250",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/objects.ts",
+      "sha256": "f45c08087d467deb9e6d9293e881dfa6a37b578cd6bc32e58eb1b45318f85692",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/proposal-record.ts",
+      "sha256": "64fe874f509a27409038b8cd32c0b3529518466e9ca7880502e42e98b87da344",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/quarantine-settlement.ts",
+      "sha256": "3096b4880bfc38e6a6b1ab04231afbfebf5dfcbff97856038aaaac51a65444ba",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/scene-instance.test.ts",
+      "sha256": "ceac6aaf87bd2e37b05ffa73ae38614960415e8c750364f57d9b5064e02c90e9",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/scene-instance.ts",
+      "sha256": "5511085d1e35b656d815d3b59ae9b53ac24f67143a6b430eeae882953677d16a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/scene-synthesis.ts",
+      "sha256": "6db412e061d895fc9c5c664de8d9c457373418c7d1d23350eca641d1f638bfd3",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/shadow-promotion.ts",
+      "sha256": "8bc42b0da8e1b4d03a99ba25645fcee7d7a4ca590d7c9908277273aba4165f26",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/workbench-session.test.ts",
+      "sha256": "580470b31d1ae1aff2a336d209c2e6e63ffa1924fe88d9bf4951240a91f4d7c2",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/schema/workbench-session.ts",
+      "sha256": "927a7d17a05f2847c01b276c87659ac425168048b12dda76cae4a04989bca25e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/agent-runtime.ts",
+      "sha256": "fffc6cfdb8ca802153f4c78b4cc5180c595f988d2f18e6ad833b6752615401b9",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/builder-contract.ts",
+      "sha256": "9750954199fca3437f8eb05ed950f828ec68db597a22e34ea70477af4911315d",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/builder-run-record.ts",
+      "sha256": "a462582d7da5e64f7a7dccba18556eb50f2a03659e53c92b2e6ccd30cf439931",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/builder-run-ticket.ts",
+      "sha256": "b7fbbd94e330d92df5be82dd448ea0eb1d7451d09d4c3f4043b44fc18c104396",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/capability-registry.ts",
+      "sha256": "cd720e8110c71939a4740cdd8c233858fc436ebfc7f62e79a9b0ca53be8cd0f9",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/confirmation-gate.ts",
+      "sha256": "f5de8e71d349049a6f8b5deb9392e8f6331412f3956b08b5efc5772ad86e046e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/context-assembler.ts",
+      "sha256": "bf746b439cd27b156cedf2e9ccceaa849156eb7cb8257491182d6c7fb14e7f42",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/context-package-compiler.ts",
+      "sha256": "767fc551803935df22afdbeef6ca278c5697784dda6954fbb0c4ee5d3e3be8ed",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/document-parser.ts",
+      "sha256": "08c2f80143d2ba0013fa7589f320347a67c6eb62e1790de05d20d71c49abc1d1",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/gap-taxonomy.ts",
+      "sha256": "4983f3589ae68aeab07b853662c6ade7ed0409a46d41e01816cf7d59072b4f2d",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/governance-projection.ts",
+      "sha256": "2f780302ca9eba8b106036f583a17947a156aeebd8dddc93687ae0a5e1b98d8a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/ics-calendar.ts",
+      "sha256": "ce36a542dd1deeed64937ead56aec3725aead22d17045b3e8fd71f152304d97b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/index.ts",
+      "sha256": "c86b5a462d102399da146664f633c85a7ff584ae1b24289eb772daa8c2e0187d",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/knowledge-context-compiler.ts",
+      "sha256": "398502f597030d7b1c138583898133bd3c3cb2b4f03fac075119787059b1af3c",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/knowledge-opportunities.ts",
+      "sha256": "74db3c163476d5384368326bb761b9a9b145754ba967a656df0f3406b2206eae",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/knowledge-relations.ts",
+      "sha256": "dab5a774de1e296b38326c7b944e1274b0b8f9c15154dfb4022066f82f99ff53",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/model-history.ts",
+      "sha256": "d10051597b968b596bd831cf8a333ad896b9f031ecc5df34ad47d811773f5a41",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/reminder-state.ts",
+      "sha256": "7940180b8e45dd882a8831eafa6b73563518705e0050dc9c136f3304b9362d30",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/rule-engine.ts",
+      "sha256": "614a440049f9f08def2507e15a81240e06726a0157349fbcf5d38695b1424018",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/scene-model-context.ts",
+      "sha256": "3f571a2d72466f2b185eda7e318ea374c93725e8b11661f4d8cfd4faaf34bcba",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/scene-protocol.ts",
+      "sha256": "fc18834dffa2d86b3c7f8a583ae3ad52edb81d22d1a215eaa92d0efa8510bed8",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/scene-source-context.ts",
+      "sha256": "d44f2c55d0f6eb828f4498e6c7e849571906e5c777140507b4005ced90a346d5",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/skill-eval-contract.ts",
+      "sha256": "eef9e9177a441e89c09f6e83c870da46ee0243e63212c26a9e03a471c1636afb",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/source-adapter.ts",
+      "sha256": "4164cda01a0525abc1ab692922536e8af31895f6a96d1b6e16a685048440615b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/source-knowledge.ts",
+      "sha256": "bcbc85f4d817b27589c03a48b7f67556bd5e713502e103e57ce15d291a58ec51",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/state-machine.ts",
+      "sha256": "5ab6d981aa421766dcf30ef96e6b0d3d0307c04ce893359d36c0758539791b3b",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/syllabus-candidates.ts",
+      "sha256": "eb8ad18a8e817dfbcf79f46bd4d3e5631166cddfcb199281f910cf350010b8c9",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/services/view-generator.ts",
+      "sha256": "895149cdef936a0ae4e4b4ba0c4ab9f89d1ba228bb106ad5c82e77765493c3f6",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/activation-transaction.ts",
+      "sha256": "18ebb82a59cb8e73373c8ffb93c67048b11ec8fd95ac161b2639927ccd5eb954",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": true
+    },
+    {
+      "path": "packages/kernel/src/storage/adapter.ts",
+      "sha256": "4a46e18dd6588bb70fc806d89d754ae141645652a07138d19117e03c26cf7a2a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/domain-erasure.ts",
+      "sha256": "173f8065b427c129bfc0e61ddcc1cf5995a5e22941f25cf2d66bf9b59b59a9d3",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/domain-fingerprint.ts",
+      "sha256": "70f47d2ad38698eec46e8ea23e3d66f7d8604f97c98d742358892ba30dac37c0",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/errors.ts",
+      "sha256": "ca9832fb325f5fd864654c94f931417e5560536bf0684b6246507cf6d8a7e0fe",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/idempotency-gc.ts",
+      "sha256": "5f186ffb5cd610780160f5db7a1195ea256c044827fb293657522dcd9536d34e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/index.ts",
+      "sha256": "dc573102b0de7e4cae51b6c43a8e24e1a54cb9e3da44726d0d8b935f2971bc2a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/json-file-storage.ts",
+      "sha256": "c5f021942cd55224947544f96552ef486989e078216fb85becb36d26058afbbe",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/memory-storage.ts",
+      "sha256": "d4c768a68031b576338aacb0edc4aa545140e31cd7d5e51b831e6f6571ba9f37",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/receipt.ts",
+      "sha256": "a1deaf24233e025ab58c295a04ea567e7c16ebacaa1223cc14bf255b02877b49",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/redaction-transaction.ts",
+      "sha256": "4451121b8e1c06944071874eab5726bb3ad387b48a725f57254a7ea9417d8c79",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/kernel/src/storage/transaction.ts",
+      "sha256": "3fb6e7ba358f558264210a3f165032fb08960655cda84770964bac24118f0dae",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": true
+    },
+    {
+      "path": "packages/kernel/vitest.config.ts",
+      "sha256": "9c51fd565cf6ad875bb6cf7d572b72ae2c14d2e156cf728f029e7ed72ea41227",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/gateway.ts",
+      "sha256": "3bef051964facfdfa37cf62c7ac3ecb3326cb6436cb869db4e0681dc1d08b984",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/index.ts",
+      "sha256": "1c1f1315209befc8dd0fcf7a74338e8e00f5b91d94e6aed24019f9ea2d64c14a",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/prompts.ts",
+      "sha256": "d286a0188f546277a1b168b709976ef8bc31dc49335d4fdd64e8d9e762c7ffdf",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/provider.ts",
+      "sha256": "d73c58d72883496b3ad8b398f25bebe2f3846e39e10ef6ac8ccb1a0b28700223",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/providers/deepseek.ts",
+      "sha256": "bcb6175219fbf3d55093b73baab2da4dc1c979d0c539e4cbd412c540541b0a46",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/providers/index.ts",
+      "sha256": "94502df20be88e6a79b7bbe231145828c38d95aee4afe7d503b1f7c444b45a8e",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/providers/ollama.ts",
+      "sha256": "3427655025b43fa17893dc8905d4ec0e4806f9af555864c27b73d87dbd34e7c3",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/providers/rule-based.ts",
+      "sha256": "2c2c622b147e6584905043aef9a040d1b91407137a5ba32037609214be74fa53",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/model-gateway/src/types.ts",
+      "sha256": "4c99414f4bf98dc44bcaaaf704082bcae42fa78f690ec5a6668c5637e08e1dea",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    },
+    {
+      "path": "packages/ui/src/index.ts",
+      "sha256": "c3e28825f400d1f27c6ad4f6f583a8af69fd8507faa0fdd6099b7dd7976d0485",
+      "bare_writes": [],
+      "primitive_exempt_lines": [],
+      "exempted": false
+    }
+  ],
+  "generator": "scripts/build-erasure-persistence-manifest.cjs",
+  "manifest_commitment": "662998d8133be4021e08a54b7e105e0be96a2a1e149683fbc6985588064a953d"
+}

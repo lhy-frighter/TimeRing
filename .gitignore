@@ -1,0 +1,65 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Test
+coverage/
+playwright-report/
+test-results/
+
+# Data
+data/
+*.db
+*.db-journal
+*.sqlite
+
+# Build
+*.tsbuildinfo
+release/
+
+# Logs & local verification artifacts
+*.log
+error*.png
+shot*.png
+
+# 提交信息草稿（历史教训：三次误入库——dc92e5d/本次；以后信息文件放系统临时目录）
+/commit-msg.txt
+
+# 本地 UI 重做临时截图/脚本
+.ui-shots/
+
+# 本地外部项目研究克隆（参考用，不入库）
+_research/
+
+# ZCode 工具自动生成的忽略副本（由工具重建，不入库）
+/.zcodeignore
+
+# 本地验收产物（截图、日志、临时档案）：由 scripts/capture-ui-pass.cjs 等生成，不入库
+/artifacts/
+
+# 本地素材与设计探索（由 skills 生成或从外部下载，体积大且非本项目著作权）
+/assets/
+/explore/
+/refs/
+/shots/
+/.curate-cache.json
+/.dsh-vision-router/
+/manifest.json
+/ui-v8-review.html
+/ui-v10-review.html
+/.k4-k13.png

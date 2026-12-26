@@ -1,0 +1,67 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        paper: 'var(--color-paper)',
+        washi: 'var(--color-washi)',
+        kraft: 'var(--color-kraft)',
+        ink: 'var(--color-ink)',
+        accent: 'var(--color-accent)',
+        'text-muted': 'var(--color-text-muted)',
+        'text-disabled': 'var(--color-text-disabled)',
+        divider: 'var(--color-divider)',
+        success: 'var(--color-success)',
+        danger: 'var(--color-danger)',
+      },
+      fontFamily: {
+        display: ['var(--font-family-display)'],
+        body: ['var(--font-family-body)'],
+        ui: ['var(--font-family-ui)'],
+        mono: ['var(--font-family-mono)'],
+      },
+      fontSize: {
+        'display': ['var(--font-size-display)', { lineHeight: '1.3' }],
+        'stat': ['var(--font-size-stat)', { lineHeight: '1.3' }],
+        'page-title': ['var(--font-size-page-title)', { lineHeight: '1.3' }],
+        'section-title': ['var(--font-size-section-title)', { lineHeight: '1.3' }],
+        'card-title': ['var(--font-size-card-title)', { lineHeight: '1.3' }],
+        'body': ['var(--font-size-body)', { lineHeight: '1.7' }],
+        'aux': ['var(--font-size-aux)', { lineHeight: '1.6' }],
+        'caption': ['var(--font-size-caption)', { lineHeight: '1.6' }],
+        'micro': ['var(--font-size-micro)', { lineHeight: '1.6' }],
+      },
+      borderRadius: {
+        'card': 'var(--radius-card)',
+        'btn': 'var(--radius-button)',
+        'input': 'var(--radius-input)',
+        'tag': 'var(--radius-tag)',
+      },
+      borderWidth: {
+        'thin': 'var(--stroke-thin)',
+        'main': 'var(--stroke-main)',
+        'heavy': 'var(--stroke-heavy)',
+      },
+      transitionDuration: {
+        'instant': 'var(--time-instant)',
+        'hover': 'var(--time-hover)',
+        'bubble': 'var(--time-bubble)',
+        'nav': 'var(--time-nav)',
+        'panel': 'var(--time-panel)',
+        'draw': 'var(--time-draw)',
+      },
+      zIndex: {
+        'nav': 'var(--z-nav)',
+        'mascot': 'var(--z-mascot)',
+        'overlay': 'var(--z-overlay)',
+        'modal': 'var(--z-modal)',
+        'gate': 'var(--z-gate)',
+        'history': 'var(--z-history)',
+        'settings': 'var(--z-settings)',
+      },
+    },
+  },
+  plugins: [],
+};

@@ -1,0 +1,10 @@
+{
+  "name": "m6b-normalizer-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "M6B-1 Builder fixture: deterministic text normalizer with a node:test suite. No third-party dependencies, no network, no lifecycle scripts.",
+  "scripts": {
+    "test": "node --test test/normalize.test.mjs"
+  }
+}

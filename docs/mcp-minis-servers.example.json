@@ -1,0 +1,13 @@
+{
+  "_comment": "TimeRing MCP · Minis（iPad）接入模板。放到 Minis 的 /var/minis/mcp-servers/servers.json（与已有服务器合并，不要整文件覆盖）。url 换成 Tailscale Serve 给出的 https://<设备名>.<tailnet>.ts.net/timering/mcp；headers.Authorization 用 $TIMERING_MCP_TOKEN 引用环境变量，不要把明文令牌写进这个文件。客户端会做 $VAR / ${VAR} / $$VAR 展开；轮换令牌后要重启 Minis 常驻进程，环境变量才会重新展开。一条 Minis 服务器 = 一条 TimeRing 连接：能用哪些工具、能读哪些条目，由 TimeRing 面板里那条连接的授权决定，Minis 侧没有按工具的允许列表。",
+  "mcpServers": {
+    "timering": {
+      "url": "https://<设备名>.<tailnet>.ts.net/timering/mcp",
+      "headers": {
+        "Authorization": "Bearer $TIMERING_MCP_TOKEN"
+      },
+      "note": "只读为主：今天/本周排期、授权行动清单、授权经验与资料；timering_propose_action 是否可用由该连接的工具授权决定",
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "growth-partner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "成长合伙人 — 大学生个人自用成长工具",
+  "author": "TimeRing contributors",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "electron/main.cjs",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@growth-partner/web",
+    "build:kernel-main": "node scripts/build-kernel-main.cjs",
+    "build:persistence-manifest": "node scripts/build-erasure-persistence-manifest.cjs",
+    "verify:persistence-manifest": "node scripts/build-erasure-persistence-manifest.cjs --verify",
+    "notices": "node scripts/build-third-party-notices.cjs",
+    "verify:notices": "node scripts/build-third-party-notices.cjs --verify",
+    "verify:public-snapshot": "node scripts/verify-public-snapshot.cjs",
+    "verify:clean-clone": "node scripts/verify-clean-clone-build.cjs",
+    "build": "npm run build:kernel-main && npm run verify:persistence-manifest && npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:kernel": "npm run test --workspace=@growth-partner/kernel",
+    "test:gateway": "npm run test --workspace=@growth-partner/model-gateway",
+    "lint": "eslint . --ext .ts,.tsx",
+    "tokens:build": "node themes/line-art-manga/scripts/build-tokens.js",
+    "e2e": "playwright test",
+    "electron:dev": "npm run build && npx electron .",
+    "electron:build": "npm run verify:persistence-manifest && npm run build && npx electron-builder --win",
+    "electron:start": "npx electron .",
+    "export:public-snapshot": "node scripts/export-public-snapshot.cjs",
+    "verify:public-snapshot-build": "node scripts/verify-public-snapshot-build.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^20.19.43",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "electron": "^41.7.1",
+    "electron-builder": "^26.15.3",
+    "eslint": "^8.57.0",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "build": {
+    "appId": "com.growthpartner.app",
+    "productName": "成长合伙人",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "LICENSE",
+      "COMMERCIAL.md",
+      "THIRD-PARTY-NOTICES.md",
+      "licenses/**/*",
+      "apps/web/dist/**/*",
+      "packages/*/dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "electron/brand/timering.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "成长合伙人"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.5.2"
+  }
+}

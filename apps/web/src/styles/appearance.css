@@ -1,0 +1,149 @@
+.gp-appearance {
+  position: fixed;
+  z-index: var(--z-settings);
+  box-sizing: border-box;
+  padding: var(--spacing-sm) var(--spacing-md);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--stroke-hairline) solid var(--hairline-color);
+  border-radius: var(--spacing-md);
+  box-shadow: var(--glass-shadow);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-aux);
+}
+.gp-appearance.gp-panel-enter {
+  transform-origin: top right;
+  animation-duration: var(--time-hover);
+}
+.gp-appearance :is(header, section, .gp-appearance-motion) {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  justify-content: space-between;
+  min-height: var(--layout-min-touch);
+}
+.gp-appearance header {
+  margin-bottom: var(--spacing-sm);
+}
+.gp-appearance h2 {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-semibold);
+}
+.gp-appearance h3 {
+  margin: 0;
+  font: inherit;
+  color: var(--color-ink-soft);
+}
+.gp-appearance button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.gp-appearance button:focus-visible {
+  outline: var(--stroke-strong) solid var(--color-accent);
+  outline-offset: var(--stroke-heavy);
+}
+.gp-appearance button.gp-appearance-close {
+  width: 32px;
+  height: 32px;
+  margin-right: calc(-1 * var(--spacing-sm));
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+.gp-appearance section + section {
+  margin-top: var(--spacing-sm);
+}
+.gp-appearance-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(70%, 188px);
+  padding: var(--spacing-xs);
+  border-radius: var(--glass-radius);
+  background: var(--surface-sunken);
+  border: var(--stroke-hairline) solid var(--hairline-color);
+}
+.gp-appearance-options button {
+  gap: var(--spacing-xs);
+  min-height: 34px;
+  border-radius: calc(var(--glass-radius) - var(--spacing-xs));
+  color: var(--color-text-muted);
+}
+.gp-appearance-options button[aria-pressed="true"] {
+  background: var(--surface-raised);
+  color: var(--color-ink);
+  box-shadow: 0 1px 3px var(--glass-shade), 0 0 0 var(--stroke-hairline) var(--hairline-color);
+  font-weight: var(--font-weight-semibold);
+}
+.gp-appearance-options button[aria-pressed="true"] > svg {
+  color: var(--color-accent-strong);
+}
+.gp-appearance-options button > span[aria-hidden] {
+  pointer-events: none;
+}
+.gp-appearance button.gp-appearance-motion {
+  display: flex;
+  width: 100%;
+  margin-top: var(--spacing-md);
+  padding-block: var(--spacing-sm) var(--spacing-xs);
+  border-top: var(--stroke-hairline) solid var(--hairline-color);
+  color: var(--color-ink-soft);
+  justify-content: space-between;
+}
+.gp-appearance-motion span {
+  display: flex;
+  width: 34px;
+  height: 20px;
+  align-items: center;
+  background: color-mix(in srgb, var(--color-ink) 42%, var(--color-paper));
+  border-radius: var(--radius-pill);
+  transition: background-color var(--time-hover) var(--ease-standard);
+}
+.gp-appearance-motion span::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-left: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  transition: transform var(--time-hover) var(--ease-standard);
+}
+.gp-appearance-motion[aria-checked="true"] span {
+  background: var(--color-accent);
+}
+.gp-appearance-motion[aria-checked="true"] span::after {
+  transform: translateX(14px);
+}
+@media (hover: hover) {
+  .gp-appearance button.gp-appearance-close:hover,
+  .gp-appearance-options button[aria-pressed="false"]:hover {
+    background: var(--glow-ground-wash);
+    color: var(--color-ink);
+  }
+  .gp-appearance button.gp-appearance-motion:hover {
+    color: var(--color-ink);
+  }
+}
+@media (pointer: coarse), (max-width: 480px) {
+  .gp-appearance-options button,
+  .gp-appearance button.gp-appearance-close {
+    min-height: var(--layout-min-touch);
+    min-width: var(--layout-min-touch);
+  }
+}
+@media (max-width: 300px) {
+  .gp-appearance section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gp-appearance-options { width: 100%; }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "line-art-manga",
+  "displayName": "线稿漫画风",
+  "version": "0.1.0",
+  "specVersion": "0.1.1",
+  "description": "手绘速写本美学：白纸墨线、偶尔一枚朱红点缀，界面是被画出来的",
+  "mood": ["纸感", "手作", "克制", "陪伴", "探索"],
+  "author": "成长合伙人",
+  "license": "OFL (fonts) / MIT (code)",
+  "uiContractVersion": "1",
+  "componentApiVersion": "1",
+  "themeSpecVersion": "0.1.1",
+  "tokens": {
+    "colors": "tokens/tokens.json"
+  },
+  "accessibility": {
+    "contrastRatio": "4.5:1",
+    "wcagLevel": "AA",
+    "reducedMotion": true,
+    "keyboardFocus": true
+  }
+}
